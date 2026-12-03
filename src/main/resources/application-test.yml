@@ -1,0 +1,17 @@
+server:
+  port: 8081
+
+# En test, reglas más estrictas para probar los límites con pocos datos.
+# Solo se escriben las propiedades que cambian.
+library:
+  name: Biblioteca JOYFE (pruebas)
+  memberships:
+    student:
+      max-loans: 1
+  fines:
+    max-cents: 500
+
+logging:
+  level:
+    com.joyfe.library.service: warn   # en test, del servicio solo avisos y errores
+    org.apache.catalina: warn         # y sin los mensajes de arranque de Tomcat

@@ -1,0 +1,53 @@
+# API REST — base del proyecto
+
+Punto de partida del proyecto DWES a partir de la API de biblioteca proporcionada.
+Este primer commit conserva el paquete `com.joyfe.library` y la funcionalidad existente.
+La adaptación al dominio del proyecto se realizará en los siguientes pasos del plan.
+
+## Requisitos y arranque
+
+- JDK 25 o superior (el proyecto compila para Java 25).
+- Maven Wrapper incluido; no es necesario instalar Maven.
+- Acceso a Internet en la primera ejecución para descargar Maven y las dependencias.
+
+Desde PowerShell, en la raíz del proyecto:
+
+```powershell
+.\mvnw.cmd test
+.\mvnw.cmd spring-boot:run
+```
+
+En Linux o macOS: `./mvnw test` y `./mvnw spring-boot:run`.
+
+La aplicación utiliza Spring Boot 4.1.2 y arranca con el perfil `dev` en
+`http://localhost:8080`. Para detenerla, pulsa `Ctrl+C`.
+
+Comprobación de arranque desde otra terminal:
+
+```powershell
+Invoke-RestMethod http://localhost:8080/api/v1/library
+```
+
+## Estructura existente
+
+```text
+src/main/java/com/joyfe/library/
+├── config/       # Configuración y propiedades
+├── controller/   # Endpoints HTTP
+├── dto/          # Peticiones y respuestas
+├── exception/    # Excepciones de dominio
+├── mapper/       # Conversión entre modelos y DTO
+├── model/        # Modelo de biblioteca y enumerados
+├── repository/   # Interfaces e implementaciones en memoria
+└── service/      # Lógica de negocio
+src/main/resources/  # Configuración general y perfiles dev/test
+src/test/java/       # Prueba de carga del contexto Spring
+requests/            # Peticiones de ejemplo de la base
+.mvn/wrapper/        # Configuración del Maven Wrapper
+```
+
+Los datos se almacenan en memoria y se cargan al arrancar; no se necesita una base
+de datos. `target/`, los logs y los archivos `salida-*.txt` quedan fuera de Git.
+
+El README definitivo, la colección Bruno y los recursos del nuevo dominio
+corresponden a pasos posteriores del plan de desarrollo.
