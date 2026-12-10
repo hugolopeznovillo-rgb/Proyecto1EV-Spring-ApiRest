@@ -5,6 +5,9 @@ El proyecto utiliza el paquete `com.joyfe.music` y el nombre `music-api`.
 Los recursos de biblioteca se mantienen temporalmente hasta su retirada en el paso 10.
 El avance y los siguientes commits están descritos en [PLAN_DESARROLLO.md](PLAN_DESARROLLO.md).
 
+Ya están definidos los modelos `Artist` y `Album` y los enumerados `MusicGenre`,
+`AlbumType` y `AlbumStatus`. Los endpoints musicales se añadirán en los pasos 7–9.
+
 ## Requisitos y arranque
 
 - JDK 25 o superior (el proyecto compila para Java 25).

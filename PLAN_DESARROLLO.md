@@ -166,7 +166,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Limpieza: eliminados los archivos locales `salida-*.txt` y los metadatos vacíos
   de Maven. Se conserva el código de biblioteca hasta el paso 10.
 
-### 3. Modelo musical
+### 3. Modelo musical — COMPLETADO
 
 `feat(model): create artist and album records and enums`
 
@@ -284,5 +284,5 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 3. Elegir el tema musical no cambia el
+La próxima implementación será el paso 4 (repositorios en memoria). Elegir el tema musical no cambia el
 contenido del primer commit, que conserva el punto de partida del proyecto.
