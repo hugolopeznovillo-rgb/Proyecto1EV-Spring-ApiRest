@@ -13,5 +13,5 @@ library:
 
 logging:
   level:
-    com.joyfe.library.service: warn   # en test, del servicio solo avisos y errores
+    com.joyfe.music.service: warn   # en test, del servicio solo avisos y errores
     org.apache.catalina: warn         # y sin los mensajes de arranque de Tomcat

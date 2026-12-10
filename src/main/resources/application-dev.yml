@@ -3,6 +3,6 @@ server:
 
 logging:
   level:
-    com.joyfe.library: debug
+    com.joyfe.music: debug
   file:
-    name: logs/library-api.log
+    name: logs/music-api.log

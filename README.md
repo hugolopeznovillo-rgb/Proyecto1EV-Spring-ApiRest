@@ -1,8 +1,9 @@
-# API REST — base del proyecto
+# Music API — artistas y álbumes
 
 Punto de partida del proyecto DWES a partir de la API de biblioteca proporcionada.
-Este primer commit conserva el paquete `com.joyfe.library` y la funcionalidad existente.
-La adaptación al dominio del proyecto se realizará en los siguientes pasos del plan.
+El proyecto utiliza el paquete `com.joyfe.music` y el nombre `music-api`.
+Los recursos de biblioteca se mantienen temporalmente hasta su retirada en el paso 10.
+El avance y los siguientes commits están descritos en [PLAN_DESARROLLO.md](PLAN_DESARROLLO.md).
 
 ## Requisitos y arranque
 
@@ -31,7 +32,7 @@ Invoke-RestMethod http://localhost:8080/api/v1/library
 ## Estructura existente
 
 ```text
-src/main/java/com/joyfe/library/
+src/main/java/com/joyfe/music/
 ├── config/       # Configuración y propiedades
 ├── controller/   # Endpoints HTTP
 ├── dto/          # Peticiones y respuestas

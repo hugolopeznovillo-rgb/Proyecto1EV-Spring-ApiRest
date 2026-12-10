@@ -153,7 +153,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Incluir Maven Wrapper, exclusiones de Git y guía básica de arranque.
 - Evidencia: commit `cd64d85`, una prueba sin fallos y `GET /api/v1/library → 200`.
 
-### 2. Adaptación del paquete y configuración
+### 2. Adaptación del paquete y configuración — COMPLETADO
 
 `refactor: rename base package and configure project metadata`
 
@@ -163,6 +163,8 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Revisar propiedades, niveles de logging y perfiles tras el cambio de paquete.
 - Mantener temporalmente los recursos de biblioteca hasta el paso 10.
 - Comprobar: `mvnw.cmd test` y arranque de la aplicación.
+- Limpieza: eliminados los archivos locales `salida-*.txt` y los metadatos vacíos
+  de Maven. Se conserva el código de biblioteca hasta el paso 10.
 
 ### 3. Modelo musical
 
@@ -282,5 +284,5 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 2. Elegir el tema musical no cambia el
+La próxima implementación será el paso 3. Elegir el tema musical no cambia el
 contenido del primer commit, que conserva el punto de partida del proyecto.
