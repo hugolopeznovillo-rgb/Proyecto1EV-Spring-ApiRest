@@ -1,10 +1,14 @@
-# Plan de desarrollo: API REST de artistas y álbumes
+# Plan de desarrollo: API REST de artistas y álbumes de trap
 
 ## Objetivo y punto de partida
 
-Construiremos un catálogo musical con Spring Boot. El recurso principal será
+Construiremos un catálogo de música trap con Spring Boot. El recurso principal será
 `Artist` (artista) y el secundario será `Album` (álbum). Un artista podrá tener
 varios álbumes y cada álbum pertenecerá a un único artista.
+
+El tema elegido es el trap. Los datos iniciales del paso 10 estarán centrados en
+artistas y álbumes de este género. Se añade `TRAP` a `MusicGenre`, conservando los
+otros valores para permitir clasificar artistas que también trabajen otros estilos.
 
 Este documento adapta el plan proporcionado en `Plan-DesarrolloGabi.pdf` al tema
 elegido. Las decisiones de campos y reglas que aparecen aquí son nuestra propuesta
@@ -78,7 +82,7 @@ bruno/               # Colección de comprobaciones HTTP
 
 Enumerados iniciales:
 
-- `MusicGenre`: `POP`, `ROCK`, `HIP_HOP`, `JAZZ`, `ELECTRONIC`, `OTHER`.
+- `MusicGenre`: `POP`, `ROCK`, `HIP_HOP`, `TRAP`, `JAZZ`, `ELECTRONIC`, `OTHER`.
 - `AlbumType`: `STUDIO`, `LIVE`, `EP`, `COMPILATION`.
 - `AlbumStatus`: `DRAFT`, `RELEASED`, `ARCHIVED`.
 
@@ -196,7 +200,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
   generación de IDs. No hacen atómica una futura comprobación de duplicados seguida
   de un guardado; esa coordinación deberá resolverse al implementar los servicios.
 
-### 5. Excepciones del dominio
+### 5. Excepciones del dominio — COMPLETADO
 
 `feat(exception): add music domain and HTTP status exceptions`
 
@@ -205,6 +209,13 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
   con álbumes (`409`), y reglas de negocio inválidas (`400`).
 - Utilizar mensajes claros y `@ResponseStatus` en las excepciones correspondientes.
 - Comprobar: compilación y correspondencia entre excepciones y códigos HTTP.
+- Base abstracta `MusicException`; `ArtistNotFoundException` y
+  `AlbumNotFoundException` para `404`; `ArtistAlreadyExistsException`,
+  `AlbumAlreadyExistsException` y `ArtistHasAlbumsException` para `409`;
+  `InvalidMusicDataException` para reglas inválidas (`400`).
+- Pruebas con MockMvc para verificar los seis casos mediante el mecanismo HTTP de
+  Spring. Los endpoints y sus validaciones se implementarán en los pasos 7–9.
+- Se incorpora el tema trap y el valor `MusicGenre.TRAP` por elección del usuario.
 
 ### 6. DTO y mappers
 
@@ -255,6 +266,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Crear `config/SampleData` y `config/DataLoader` para el catálogo musical.
 - Cargar al menos cinco artistas y ocho álbumes; dejar un artista sin álbumes.
 - Incluir diferentes tipos y estados para poder demostrar filtros y PATCH.
+- Elegir artistas y álbumes de trap e incluir `MusicGenre.TRAP` en los datos.
 - Eliminar modelos, servicios, controladores, DTO, mappers, excepciones, configuración
   y peticiones exclusivos de la biblioteca; revisar los perfiles y el reloj usado.
 - Comprobar: arranque limpio, datos coherentes y ausencia de endpoints de biblioteca.
@@ -294,5 +306,5 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 5 (excepciones de dominio). Elegir el tema musical no cambia el
+La próxima implementación será el paso 6 (DTO y mappers). Elegir el tema musical no cambia el
 contenido del primer commit, que conserva el punto de partida del proyecto.

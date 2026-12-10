@@ -1,7 +1,8 @@
-# Music API — artistas y álbumes
+# Music API — artistas y álbumes de trap
 
 Punto de partida del proyecto DWES a partir de la API de biblioteca proporcionada.
 El proyecto utiliza el paquete `com.joyfe.music` y el nombre `music-api`.
+El catálogo estará centrado en artistas y álbumes de trap; `MusicGenre` incluye `TRAP`.
 Los recursos de biblioteca se mantienen temporalmente hasta su retirada en el paso 10.
 El avance y los siguientes commits están descritos en [PLAN_DESARROLLO.md](PLAN_DESARROLLO.md).
 
@@ -11,6 +12,10 @@ Ya están definidos los modelos `Artist` y `Album` y los enumerados `MusicGenre`
 Los repositorios de artistas y álbumes ya almacenan datos en memoria con
 `ConcurrentHashMap` y generan IDs mediante `AtomicLong`. Incluyen búsquedas por
 nombre de artista, álbumes de un artista y título dentro de un artista.
+
+Las excepciones musicales heredan de `MusicException` y utilizan `@ResponseStatus`
+para representar datos inválidos (`400`), recursos inexistentes (`404`) y conflictos
+(`409`). Se conectarán con las validaciones de los servicios en los pasos 7–9.
 
 ## Requisitos y arranque
 
