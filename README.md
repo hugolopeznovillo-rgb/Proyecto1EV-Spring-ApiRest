@@ -8,6 +8,10 @@ El avance y los siguientes commits están descritos en [PLAN_DESARROLLO.md](PLAN
 Ya están definidos los modelos `Artist` y `Album` y los enumerados `MusicGenre`,
 `AlbumType` y `AlbumStatus`. Los endpoints musicales se añadirán en los pasos 7–9.
 
+Los repositorios de artistas y álbumes ya almacenan datos en memoria con
+`ConcurrentHashMap` y generan IDs mediante `AtomicLong`. Incluyen búsquedas por
+nombre de artista, álbumes de un artista y título dentro de un artista.
+
 ## Requisitos y arranque
 
 - JDK 25 o superior (el proyecto compila para Java 25).

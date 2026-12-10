@@ -175,7 +175,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Mantener las reglas de negocio en los servicios que se añadirán después.
 - Comprobar: compilación y tipos de los modelos.
 
-### 4. Repositorios en memoria
+### 4. Repositorios en memoria — COMPLETADO
 
 `feat(repository): implement in-memory artist and album repositories`
 
@@ -185,6 +185,16 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Añadir operaciones de listado, búsqueda, guardado y borrado.
 - Añadir consultas propias por nombre, por artista y por título dentro del artista.
 - Comprobar: IDs generados, consulta y sustitución de registros sin duplicar IDs.
+- Implementados `ArtistRepository`, `AlbumRepository` y sus versiones en memoria,
+  reutilizando la interfaz genérica de la base. Los listados se ordenan por ID.
+- Las búsquedas de nombre y título ignoran mayúsculas y espacios en los extremos.
+  El servicio deberá validar los datos antes de llamar al repositorio y usar
+  `nextId()` en cada creación; `save()` conserva el ID recibido para permitir PUT.
+- Pruebas: ciclo de guardado, actualización y borrado; consultas por artista;
+  y creación concurrente de 500 artistas y álbumes con ocho hilos.
+- `ConcurrentHashMap` y `AtomicLong` protegen las operaciones individuales y la
+  generación de IDs. No hacen atómica una futura comprobación de duplicados seguida
+  de un guardado; esa coordinación deberá resolverse al implementar los servicios.
 
 ### 5. Excepciones del dominio
 
@@ -284,5 +294,5 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 4 (repositorios en memoria). Elegir el tema musical no cambia el
+La próxima implementación será el paso 5 (excepciones de dominio). Elegir el tema musical no cambia el
 contenido del primer commit, que conserva el punto de partida del proyecto.
