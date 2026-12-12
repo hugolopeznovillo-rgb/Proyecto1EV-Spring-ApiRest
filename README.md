@@ -17,6 +17,10 @@ Las excepciones musicales heredan de `MusicException` y utilizan `@ResponseStatu
 para representar datos inválidos (`400`), recursos inexistentes (`404`) y conflictos
 (`409`). Se conectarán con las validaciones de los servicios en los pasos 7–9.
 
+Artistas y álbumes ya tienen DTO de petición y respuesta y su propio mapper.
+El servidor asigna el ID de cada recurso, y `AlbumResponse` incluye el nombre
+del artista junto a su identificador.
+
 ## Requisitos y arranque
 
 - JDK 25 o superior (el proyecto compila para Java 25).

@@ -12,8 +12,8 @@ otros valores para permitir clasificar artistas que también trabajen otros esti
 
 Este documento adapta el plan proporcionado en `Plan-DesarrolloGabi.pdf` al tema
 elegido. Las decisiones de campos y reglas que aparecen aquí son nuestra propuesta
-de implementación. El PDF no incluye la plantilla oficial completa del README ni
-las rúbricas originales; habrá que contrastar la entrega con esos documentos.
+de implementación. El enunciado oficial y las rúbricas del proyecto y la defensa
+se han revisado. La plantilla del README figura en el apartado 10 del enunciado.
 
 El primer commit ya está realizado y subido a `main`:
 
@@ -217,7 +217,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
   Spring. Los endpoints y sus validaciones se implementarán en los pasos 7–9.
 - Se incorpora el tema trap y el valor `MusicGenre.TRAP` por elección del usuario.
 
-### 6. DTO y mappers
+### 6. DTO y mappers — COMPLETADO
 
 `feat(dto): add artist and album request response records and mappers`
 
@@ -226,6 +226,12 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Incluir `artistName` en `AlbumResponse` sin exponer los modelos directamente.
 - Pasar el artista al mapper desde el servicio, sin acceder a repositorios en el mapper.
 - Comprobar: correspondencia de campos y respuesta enriquecida de álbum.
+- Los requests usan tipos envoltorio en los campos numéricos y booleanos
+  obligatorios para que el servicio distinga un campo ausente de un cero o
+  un `false` explícito. Los mappers reciben el ID del servicio y, para construir
+  `AlbumResponse`, el artista que el servicio ya ha consultado.
+- Verificado con Java 25: las 10 pruebas existentes pasan. Una comprobación
+  directa con Jackson confirma la conversión de campos y el JSON de las respuestas.
 
 ### 7. CRUD de artistas
 
@@ -306,5 +312,4 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 6 (DTO y mappers). Elegir el tema musical no cambia el
-contenido del primer commit, que conserva el punto de partida del proyecto.
+La próxima implementación será el paso 7, CRUD de artistas.
