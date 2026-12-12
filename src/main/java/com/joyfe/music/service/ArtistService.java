@@ -2,11 +2,15 @@ package com.joyfe.music.service;
 
 import com.joyfe.music.dto.ArtistRequest;
 import com.joyfe.music.dto.ArtistResponse;
+import com.joyfe.music.dto.ArtistStatsResponse;
 import com.joyfe.music.exception.ArtistAlreadyExistsException;
 import com.joyfe.music.exception.ArtistHasAlbumsException;
 import com.joyfe.music.exception.ArtistNotFoundException;
 import com.joyfe.music.exception.InvalidMusicDataException;
 import com.joyfe.music.mapper.ArtistMapper;
+import com.joyfe.music.model.Album;
+import com.joyfe.music.model.AlbumStatus;
+import com.joyfe.music.model.AlbumType;
 import com.joyfe.music.model.Artist;
 import com.joyfe.music.repository.AlbumRepository;
 import com.joyfe.music.repository.ArtistRepository;
@@ -15,6 +19,8 @@ import org.springframework.stereotype.Service;
 import java.time.Clock;
 import java.time.Year;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class ArtistService {
@@ -40,6 +46,18 @@ public class ArtistService {
 
     public ArtistResponse findById(long id) {
         return artistMapper.toResponse(getArtist(id));
+    }
+
+    public ArtistStatsResponse stats(long id) {
+        synchronized (artistRepository) {
+            Artist artist = getArtist(id);
+            List<Album> albums = albumRepository.findByArtistId(id);
+            long totalTracks = albums.stream().mapToLong(Album::trackCount).sum();
+            long releasedAlbums = albums.stream().filter(album -> album.status() == AlbumStatus.RELEASED).count();
+            Map<AlbumType, Long> albumsByType = albums.stream()
+                    .collect(Collectors.groupingBy(Album::type, Collectors.counting()));
+            return new ArtistStatsResponse(id, artist.name(), albums.size(), totalTracks, releasedAlbums, albumsByType);
+        }
     }
 
     public ArtistResponse create(ArtistRequest request) {

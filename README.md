@@ -30,16 +30,32 @@ del artista junto a su identificador.
 | POST | `/api/v1/artists` | `201` con `Location`, `400`, `409` |
 | PUT | `/api/v1/artists/{id}` | `200`, `400`, `404`, `409` |
 | DELETE | `/api/v1/artists/{id}` | `204`, `404`, `409` |
+| GET | `/api/v1/artists/{id}/stats` | `200`, estadísticas, `404` |
 
 ## Endpoints de álbumes
 
 | Método | Ruta | Respuestas |
 | --- | --- | --- |
-| GET | `/api/v1/albums` | `200`, filtro opcional `type`, `400` si el tipo no es válido |
+| GET | `/api/v1/albums` | `200`, filtros opcionales `type` y `status`, `400` si un filtro no es válido |
 | GET | `/api/v1/albums/{id}` | `200`, `404` |
 | GET | `/api/v1/artists/{id}/albums` | `200`, `404` si el artista no existe |
 | POST | `/api/v1/albums` | `201` con `Location`, `400`, `404`, `409` |
+| PUT | `/api/v1/albums/{id}` | `200`, `400`, `404`, `409` |
+| PATCH | `/api/v1/albums/{id}/status` | `200`, `400`, `404` |
 | DELETE | `/api/v1/albums/{id}` | `204`, `404` |
+
+Los filtros `type` y `status` funcionan por separado. Una consulta como
+`/api/v1/albums?type=STUDIO&status=RELEASED` devuelve los álbumes que cumplen ambos.
+
+El PUT conserva el estado actual aunque el cuerpo incluya otro estado válido.
+Para cambiarlo se usa PATCH con un cuerpo como `{"status":"RELEASED"}`.
+Las transiciones permitidas son `DRAFT → RELEASED → ARCHIVED` y se puede
+repetir el estado actual. La fecha de lanzamiento de un álbum publicado debe
+ser igual o anterior a la fecha actual.
+
+Las estadísticas incluyen el total de álbumes, canciones, álbumes con estado
+`RELEASED` y recuentos por tipo. Un artista sin álbumes tiene totales a cero y
+`albumsByType` vacío.
 
 ## Requisitos y arranque
 
@@ -83,8 +99,9 @@ requests/            # Peticiones de ejemplo de la base
 .mvn/wrapper/        # Configuración del Maven Wrapper
 ```
 
-Los datos se almacenan en memoria y se cargan al arrancar; no se necesita una base
-de datos. `target/`, los logs y los archivos `salida-*.txt` quedan fuera de Git.
+Los datos se almacenan en memoria. Hasta el paso 10, el catálogo musical arranca
+vacío y se puede poblar creando artistas y álbumes con sus endpoints.
+`target/`, los logs y los archivos `salida-*.txt` quedan fuera de Git.
 
-El README definitivo, la colección Bruno y los recursos del nuevo dominio
-corresponden a pasos posteriores del plan de desarrollo.
+El README definitivo y la colección Bruno corresponden a pasos posteriores del
+plan de desarrollo.

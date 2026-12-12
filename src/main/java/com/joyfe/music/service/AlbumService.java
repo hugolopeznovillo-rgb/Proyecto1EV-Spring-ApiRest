@@ -35,10 +35,11 @@ public class AlbumService {
         this.clock = clock;
     }
 
-    public List<AlbumResponse> findAll(AlbumType type) {
+    public List<AlbumResponse> findAll(AlbumType type, AlbumStatus status) {
         synchronized (artistRepository) {
             return albumRepository.findAll().stream()
                     .filter(album -> type == null || album.type() == type)
+                    .filter(album -> status == null || album.status() == status)
                     .map(album -> albumMapper.toResponse(album, getArtist(album.artistId())))
                     .toList();
         }
@@ -63,17 +64,29 @@ public class AlbumService {
     public AlbumResponse create(AlbumRequest request) {
         // El mismo monitor protege el borrado del artista y el alta de sus álbumes.
         synchronized (artistRepository) {
-            Long artistId = request.artistId();
-            if (artistId == null) {
-                throw new InvalidMusicDataException("El identificador del artista es obligatorio");
+            return save(null, request, request.status());
+        }
+    }
+
+    public AlbumResponse replace(long id, AlbumRequest request) {
+        synchronized (artistRepository) {
+            Album album = getAlbum(id);
+            return save(id, request, album.status());
+        }
+    }
+
+    public AlbumResponse changeStatus(long id, AlbumStatus status) {
+        synchronized (artistRepository) {
+            Album album = getAlbum(id);
+            Artist artist = getArtist(album.artistId());
+            if (album.status() == status) {
+                return albumMapper.toResponse(album, artist);
             }
-            Artist artist = getArtist(artistId);
-            AlbumRequest validated = validate(request, artist);
-            if (albumRepository.findByArtistIdAndTitleIgnoreCase(artistId, validated.title()).isPresent()) {
-                throw new AlbumAlreadyExistsException(artistId, validated.title());
-            }
-            Album saved = albumRepository.save(albumMapper.toEntity(albumRepository.nextId(), validated));
-            return albumMapper.toResponse(saved, artist);
+            validateReleaseStatus(album.releaseDate(), status);
+            validateTransition(album.status(), status);
+            Album updated = new Album(album.id(), album.artistId(), album.title(),
+                    album.releaseDate(), album.trackCount(), album.type(), status);
+            return albumMapper.toResponse(albumRepository.save(updated), artist);
         }
     }
 
@@ -93,7 +106,24 @@ public class AlbumService {
         return artistRepository.findById(id).orElseThrow(() -> new ArtistNotFoundException(id));
     }
 
-    private AlbumRequest validate(AlbumRequest request, Artist artist) {
+    private AlbumResponse save(Long id, AlbumRequest request, AlbumStatus status) {
+        Long artistId = request.artistId();
+        if (artistId == null) {
+            throw new InvalidMusicDataException("El identificador del artista es obligatorio");
+        }
+        Artist artist = getArtist(artistId);
+        AlbumRequest validated = validate(request, artist, status);
+        if (albumRepository.findByArtistIdAndTitleIgnoreCase(artistId, validated.title())
+                .filter(album -> id == null || album.id() != id)
+                .isPresent()) {
+            throw new AlbumAlreadyExistsException(artistId, validated.title());
+        }
+        long albumId = id == null ? albumRepository.nextId() : id;
+        Album saved = albumRepository.save(albumMapper.toEntity(albumId, validated));
+        return albumMapper.toResponse(saved, artist);
+    }
+
+    private AlbumRequest validate(AlbumRequest request, Artist artist, AlbumStatus status) {
         if (request.title() == null || request.title().isBlank()) {
             throw new InvalidMusicDataException("El título del álbum es obligatorio");
         }
@@ -103,9 +133,6 @@ public class AlbumService {
         if (request.type() == null) {
             throw new InvalidMusicDataException("El tipo de álbum es obligatorio");
         }
-        if (request.status() == null) {
-            throw new InvalidMusicDataException("El estado del álbum es obligatorio");
-        }
         LocalDate releaseDate = request.releaseDate();
         if (releaseDate == null) {
             throw new InvalidMusicDataException("La fecha de lanzamiento es obligatoria");
@@ -113,10 +140,28 @@ public class AlbumService {
         if (releaseDate.getYear() < artist.debutYear()) {
             throw new InvalidMusicDataException("La fecha de lanzamiento no puede ser anterior al año de debut");
         }
-        if (request.status() == AlbumStatus.RELEASED && releaseDate.isAfter(LocalDate.now(clock))) {
+        validateReleaseStatus(releaseDate, status);
+        return new AlbumRequest(artist.id(), request.title().strip(), releaseDate,
+                request.trackCount(), request.type(), status);
+    }
+
+    private void validateTransition(AlbumStatus current, AlbumStatus next) {
+        boolean allowed = switch (current) {
+            case DRAFT -> next == AlbumStatus.RELEASED;
+            case RELEASED -> next == AlbumStatus.ARCHIVED;
+            case ARCHIVED -> false;
+        };
+        if (!allowed) {
+            throw new InvalidMusicDataException("El álbum no puede cambiar de " + current + " a " + next);
+        }
+    }
+
+    private void validateReleaseStatus(LocalDate releaseDate, AlbumStatus status) {
+        if (status == null) {
+            throw new InvalidMusicDataException("El estado del álbum es obligatorio");
+        }
+        if (status == AlbumStatus.RELEASED && releaseDate.isAfter(LocalDate.now(clock))) {
             throw new InvalidMusicDataException("Un álbum publicado no puede tener una fecha de lanzamiento futura");
         }
-        return new AlbumRequest(artist.id(), request.title().strip(), releaseDate,
-                request.trackCount(), request.type(), request.status());
     }
 }

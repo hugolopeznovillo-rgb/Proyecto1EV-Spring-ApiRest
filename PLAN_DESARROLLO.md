@@ -262,7 +262,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
   consultas y escrituras. Verificado con Java 25: 35 pruebas sin fallos, incluida
   la creación de un álbum simultánea al borrado de su artista.
 
-### 9. Ampliaciones
+### 9. Ampliaciones — COMPLETADO
 
 `feat(extensions): add album status patch artist stats and combined filters`
 
@@ -272,6 +272,11 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Añadir filtro opcional `status`, combinable con `type`.
 - Comprobar: filtros solos y combinados, cambios de estado válidos e inválidos,
   estadísticas sin álbumes y PUT con artista inexistente o título duplicado.
+- Los filtros se combinan con AND. El PUT conserva el estado actual aunque el
+  cuerpo incluya otro estado válido. Para un artista sin álbumes, los contadores
+  son cero y `albumsByType` es un objeto vacío.
+- Verificado con Java 25: 41 pruebas sin fallos y recorrido por HTTP de los
+  endpoints de álbumes y estadísticas con la aplicación arrancada.
 
 ### 10. Datos de ejemplo y retirada de la biblioteca
 
@@ -320,4 +325,4 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 9, ampliaciones de álbumes y artistas.
+La próxima implementación será el paso 10, datos de ejemplo del catálogo y retirada de la biblioteca.

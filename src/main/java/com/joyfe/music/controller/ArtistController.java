@@ -2,6 +2,7 @@ package com.joyfe.music.controller;
 
 import com.joyfe.music.dto.ArtistRequest;
 import com.joyfe.music.dto.ArtistResponse;
+import com.joyfe.music.dto.ArtistStatsResponse;
 import com.joyfe.music.service.ArtistService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,6 +38,11 @@ public class ArtistController {
     @GetMapping("/{id}")
     public ArtistResponse findById(@PathVariable long id) {
         return artistService.findById(id);
+    }
+
+    @GetMapping("/{id}/stats")
+    public ArtistStatsResponse stats(@PathVariable long id) {
+        return artistService.stats(id);
     }
 
     @PostMapping

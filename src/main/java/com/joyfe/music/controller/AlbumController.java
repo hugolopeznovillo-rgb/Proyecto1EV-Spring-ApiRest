@@ -2,14 +2,18 @@ package com.joyfe.music.controller;
 
 import com.joyfe.music.dto.AlbumRequest;
 import com.joyfe.music.dto.AlbumResponse;
+import com.joyfe.music.dto.AlbumStatusChange;
+import com.joyfe.music.model.AlbumStatus;
 import com.joyfe.music.model.AlbumType;
 import com.joyfe.music.service.AlbumService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -31,8 +35,9 @@ public class AlbumController {
     }
 
     @GetMapping("/albums")
-    public List<AlbumResponse> findAll(@RequestParam(required = false) AlbumType type) {
-        return albumService.findAll(type);
+    public List<AlbumResponse> findAll(@RequestParam(required = false) AlbumType type,
+                                      @RequestParam(required = false) AlbumStatus status) {
+        return albumService.findAll(type, status);
     }
 
     @GetMapping("/albums/{id}")
@@ -53,6 +58,16 @@ public class AlbumController {
                 .buildAndExpand(created.id())
                 .toUri();
         return ResponseEntity.created(location).body(created);
+    }
+
+    @PutMapping("/albums/{id}")
+    public AlbumResponse replace(@PathVariable long id, @RequestBody AlbumRequest request) {
+        return albumService.replace(id, request);
+    }
+
+    @PatchMapping("/albums/{id}/status")
+    public AlbumResponse changeStatus(@PathVariable long id, @RequestBody AlbumStatusChange request) {
+        return albumService.changeStatus(id, request.status());
     }
 
     @DeleteMapping("/albums/{id}")
