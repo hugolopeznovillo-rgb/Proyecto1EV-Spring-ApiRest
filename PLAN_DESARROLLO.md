@@ -249,7 +249,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Verificado con Java 25: 21 pruebas sin fallos y recorrido de los cinco endpoints
   por HTTP con la aplicación arrancada.
 
-### 8. Álbumes y filtro por tipo
+### 8. Álbumes y filtro por tipo — COMPLETADO
 
 `feat(album): implement album endpoints and optional type filter`
 
@@ -258,6 +258,9 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Añadir filtro opcional `type` en el servicio.
 - Validar artista existente, título único por artista, canciones, fechas y estado inicial.
 - Comprobar: `201 + Location`, `204`, errores del dominio y artista sin álbumes.
+- Se usa el monitor compartido con artistas para mantener la relación durante las
+  consultas y escrituras. Verificado con Java 25: 35 pruebas sin fallos, incluida
+  la creación de un álbum simultánea al borrado de su artista.
 
 ### 9. Ampliaciones
 
@@ -317,4 +320,4 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 8, álbumes y filtro opcional por tipo.
+La próxima implementación será el paso 9, ampliaciones de álbumes y artistas.

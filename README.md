@@ -31,6 +31,16 @@ del artista junto a su identificador.
 | PUT | `/api/v1/artists/{id}` | `200`, `400`, `404`, `409` |
 | DELETE | `/api/v1/artists/{id}` | `204`, `404`, `409` |
 
+## Endpoints de álbumes
+
+| Método | Ruta | Respuestas |
+| --- | --- | --- |
+| GET | `/api/v1/albums` | `200`, filtro opcional `type`, `400` si el tipo no es válido |
+| GET | `/api/v1/albums/{id}` | `200`, `404` |
+| GET | `/api/v1/artists/{id}/albums` | `200`, `404` si el artista no existe |
+| POST | `/api/v1/albums` | `201` con `Location`, `400`, `404`, `409` |
+| DELETE | `/api/v1/albums/{id}` | `204`, `404` |
+
 ## Requisitos y arranque
 
 - JDK 25 o superior (el proyecto compila para Java 25).
