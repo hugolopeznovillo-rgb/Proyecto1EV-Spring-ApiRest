@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Music API · Catálogo trap",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

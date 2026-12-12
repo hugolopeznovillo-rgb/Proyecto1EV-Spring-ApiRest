@@ -1,0 +1,29 @@
+meta {
+  name: 23 PUT Nombre de otro artista 409
+  type: http
+  seq: 23
+}
+
+put {
+  url: {{baseUrl}}/artists/{{demoArtistId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Bruma 808",
+    "country": "España",
+    "debutYear": 2019,
+    "genre": "TRAP",
+    "active": true
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  El nombre ya pertenece a un artista del catálogo inicial.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 16 GET Estadisticas de un artista 200
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/artists/{{sampleArtistId}}/stats
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.totalAlbums: eq 3
+  res.body.totalTracks: eq 23
+  res.body.releasedAlbums: eq 2
+  res.body.albumsByType.STUDIO: eq 2
+}
+
+docs {
+  Comprueba los totales y el recuento por tipo de Bruma 808.
+}

@@ -1,0 +1,20 @@
+meta {
+  name: 02 GET Ver artista 200
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/artists/{{sampleArtistId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq Bruma 808
+}
+
+docs {
+  Muestra el detalle de Bruma 808.
+}

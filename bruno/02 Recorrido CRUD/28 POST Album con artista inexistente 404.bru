@@ -1,0 +1,30 @@
+meta {
+  name: 28 POST Album con artista inexistente 404
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{baseUrl}}/albums
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "artistId": {{missingId}},
+    "title": "Disco Demo Bruno",
+    "releaseDate": "2022-10-14",
+    "trackCount": 7,
+    "type": "STUDIO",
+    "status": "DRAFT"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  El artista indicado debe existir antes del alta.
+}

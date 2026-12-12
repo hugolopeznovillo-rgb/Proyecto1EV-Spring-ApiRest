@@ -1,0 +1,36 @@
+meta {
+  name: 19 POST Crear artista 201
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/artists
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Artista Demo Bruno",
+    "country": "España",
+    "debutYear": 2019,
+    "genre": "TRAP",
+    "active": true
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("demoArtistId", res.getBody().id);
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.headers.location: eq {{baseUrl}}/artists/{{demoArtistId}}
+}
+
+docs {
+  Crea el artista temporal y guarda su ID para las peticiones siguientes.
+}

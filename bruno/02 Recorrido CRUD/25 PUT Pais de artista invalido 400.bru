@@ -1,0 +1,29 @@
+meta {
+  name: 25 PUT Pais de artista invalido 400
+  type: http
+  seq: 25
+}
+
+put {
+  url: {{baseUrl}}/artists/{{demoArtistId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Artista Demo Bruno",
+    "country": " ",
+    "debutYear": 2019,
+    "genre": "TRAP",
+    "active": true
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Un país en blanco no es válido.
+}

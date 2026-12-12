@@ -294,7 +294,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - `clean verify` con Java 25 completado. Las 41 pruebas pasan, incluida la carga
   de cinco artistas y ocho álbumes con el perfil `test`.
 
-### 11. Colección Bruno y comprobaciones
+### 11. Colección Bruno y comprobaciones — COMPLETADO
 
 `test(bruno): add artist and album success and error requests`
 
@@ -307,6 +307,9 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Añadir pruebas automatizadas de las reglas y transiciones que lo necesiten.
 - Comprobar: ejecutar la colección desde un arranque con datos conocidos y revisar
   que las peticiones previas no invaliden los resultados de las siguientes.
+- La colección separa las consultas del recorrido CRUD. Bruno CLI 4.4.0
+  ejecutó dos veces seguidas las 43 peticiones y sus 77 aserciones. Después
+  quedaron los cinco artistas y ocho álbumes iniciales.
 
 ### 12. Documentación y revisión de entrega
 
@@ -329,4 +332,4 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 11, colección Bruno.
+La próxima implementación será el paso 12, documentación y revisión de entrega.

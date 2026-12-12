@@ -1,0 +1,30 @@
+meta {
+  name: 32 PUT Album inexistente 404
+  type: http
+  seq: 32
+}
+
+put {
+  url: {{baseUrl}}/albums/{{missingId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "artistId": {{demoArtistId}},
+    "title": "Disco Demo Bruno",
+    "releaseDate": "2022-10-14",
+    "trackCount": 7,
+    "type": "STUDIO",
+    "status": "DRAFT"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Solo se pueden modificar álbumes que ya existen.
+}

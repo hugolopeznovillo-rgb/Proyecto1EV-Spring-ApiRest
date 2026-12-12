@@ -1,0 +1,29 @@
+meta {
+  name: 20 POST Nombre de artista duplicado 409
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/artists
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": " artista demo bruno ",
+    "country": "España",
+    "debutYear": 2019,
+    "genre": "TRAP",
+    "active": true
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Los espacios exteriores y las mayúsculas no cambian la comparación del nombre.
+}

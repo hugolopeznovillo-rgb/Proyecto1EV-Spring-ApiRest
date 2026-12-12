@@ -1,0 +1,30 @@
+meta {
+  name: 29 POST Album sin canciones 400
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{baseUrl}}/albums
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "artistId": {{demoArtistId}},
+    "title": "Disco Demo Bruno",
+    "releaseDate": "2022-10-14",
+    "trackCount": 0,
+    "type": "STUDIO",
+    "status": "DRAFT"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  El número de canciones debe ser positivo.
+}

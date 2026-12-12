@@ -1,0 +1,30 @@
+meta {
+  name: 34 PUT Album con fecha anterior al debut 400
+  type: http
+  seq: 34
+}
+
+put {
+  url: {{baseUrl}}/albums/{{demoAlbumId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "artistId": {{demoArtistId}},
+    "title": "Disco Demo Bruno",
+    "releaseDate": "2018-12-31",
+    "trackCount": 7,
+    "type": "STUDIO",
+    "status": "DRAFT"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  La fecha de lanzamiento debe ser del año de debut del artista o posterior.
+}

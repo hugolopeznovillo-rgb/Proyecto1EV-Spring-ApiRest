@@ -1,0 +1,19 @@
+meta {
+  name: 43 DELETE Artista ya borrado 404
+  type: http
+  seq: 43
+}
+
+delete {
+  url: {{baseUrl}}/artists/{{demoArtistId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Confirma que el artista ya no está en el catálogo.
+}

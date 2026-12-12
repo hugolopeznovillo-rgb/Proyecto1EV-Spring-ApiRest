@@ -1,0 +1,20 @@
+meta {
+  name: 01 GET Listar artistas 200
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/artists
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.length: eq 5
+}
+
+docs {
+  Devuelve los cinco artistas de ejemplo.
+}

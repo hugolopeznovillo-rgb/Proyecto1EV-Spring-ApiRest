@@ -1,0 +1,27 @@
+meta {
+  name: 37 PATCH Publicar album 200
+  type: http
+  seq: 37
+}
+
+patch {
+  url: {{baseUrl}}/albums/{{demoAlbumId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "RELEASED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq RELEASED
+  res.body.title: eq Disco Demo Actualizado
+}
+
+docs {
+  Cambia el estado de DRAFT a RELEASED.
+}

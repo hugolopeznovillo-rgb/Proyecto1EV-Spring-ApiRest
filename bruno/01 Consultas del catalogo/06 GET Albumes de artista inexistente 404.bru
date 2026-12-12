@@ -1,0 +1,19 @@
+meta {
+  name: 06 GET Albumes de artista inexistente 404
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/artists/{{missingId}}/albums
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  El subrecurso requiere que exista el artista.
+}

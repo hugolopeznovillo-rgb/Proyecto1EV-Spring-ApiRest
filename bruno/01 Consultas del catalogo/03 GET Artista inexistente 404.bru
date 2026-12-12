@@ -1,0 +1,19 @@
+meta {
+  name: 03 GET Artista inexistente 404
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/artists/{{missingId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Comprueba la búsqueda de un artista que no existe.
+}

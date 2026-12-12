@@ -1,0 +1,21 @@
+meta {
+  name: 08 GET Filtrar por tipo 200
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/albums?type=STUDIO
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.length: eq 3
+  res.body[0].type: eq STUDIO
+}
+
+docs {
+  Devuelve únicamente álbumes de estudio.
+}

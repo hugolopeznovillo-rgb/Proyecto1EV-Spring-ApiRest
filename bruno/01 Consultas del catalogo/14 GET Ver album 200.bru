@@ -1,0 +1,21 @@
+meta {
+  name: 14 GET Ver album 200
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/albums/{{sampleAlbumId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.title: eq Horizonte de Humo
+  res.body.artistName: eq Bruma 808
+}
+
+docs {
+  La respuesta incluye el título y el nombre del artista.
+}

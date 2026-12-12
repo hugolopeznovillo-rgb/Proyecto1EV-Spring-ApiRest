@@ -1,0 +1,30 @@
+meta {
+  name: 33 PUT Mover a artista inexistente 404
+  type: http
+  seq: 33
+}
+
+put {
+  url: {{baseUrl}}/albums/{{demoAlbumId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "artistId": {{missingId}},
+    "title": "Disco Demo Bruno",
+    "releaseDate": "2022-10-14",
+    "trackCount": 7,
+    "type": "STUDIO",
+    "status": "DRAFT"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  El artista de destino debe existir.
+}

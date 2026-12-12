@@ -1,0 +1,25 @@
+meta {
+  name: 36 PATCH Saltar estado de publicacion 400
+  type: http
+  seq: 36
+}
+
+patch {
+  url: {{baseUrl}}/albums/{{demoAlbumId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "ARCHIVED"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Un borrador debe pasar por RELEASED antes de archivarse.
+}

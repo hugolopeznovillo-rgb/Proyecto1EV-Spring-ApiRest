@@ -1,0 +1,19 @@
+meta {
+  name: 30 DELETE Artista con albumes 409
+  type: http
+  seq: 30
+}
+
+delete {
+  url: {{baseUrl}}/artists/{{demoArtistId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  El álbum temporal impide borrar al artista.
+}

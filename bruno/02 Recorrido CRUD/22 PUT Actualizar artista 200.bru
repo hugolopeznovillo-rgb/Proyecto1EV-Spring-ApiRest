@@ -1,0 +1,31 @@
+meta {
+  name: 22 PUT Actualizar artista 200
+  type: http
+  seq: 22
+}
+
+put {
+  url: {{baseUrl}}/artists/{{demoArtistId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Artista Demo Actualizado",
+    "country": "España",
+    "debutYear": 2019,
+    "genre": "TRAP",
+    "active": false
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq Artista Demo Actualizado
+  res.body.active: eq false
+}
+
+docs {
+  Sustituye los datos y conserva el ID. Se usará el nuevo nombre al mostrar el álbum.
+}

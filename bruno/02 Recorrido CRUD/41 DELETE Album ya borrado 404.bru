@@ -1,0 +1,19 @@
+meta {
+  name: 41 DELETE Album ya borrado 404
+  type: http
+  seq: 41
+}
+
+delete {
+  url: {{baseUrl}}/albums/{{demoAlbumId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Confirma que el álbum ya no está en el catálogo.
+}

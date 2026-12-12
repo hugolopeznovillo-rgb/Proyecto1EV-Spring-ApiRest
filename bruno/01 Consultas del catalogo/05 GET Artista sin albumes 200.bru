@@ -1,0 +1,20 @@
+meta {
+  name: 05 GET Artista sin albumes 200
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/artists/{{emptyArtistId}}/albums
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.length: eq 0
+}
+
+docs {
+  Vértice Lunar existe y devuelve una lista vacía.
+}

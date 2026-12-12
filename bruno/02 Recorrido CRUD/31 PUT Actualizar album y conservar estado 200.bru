@@ -1,0 +1,33 @@
+meta {
+  name: 31 PUT Actualizar album y conservar estado 200
+  type: http
+  seq: 31
+}
+
+put {
+  url: {{baseUrl}}/albums/{{demoAlbumId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "artistId": {{demoArtistId}},
+    "title": "Disco Demo Actualizado",
+    "releaseDate": "2022-10-14",
+    "trackCount": 9,
+    "type": "STUDIO",
+    "status": "RELEASED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.title: eq Disco Demo Actualizado
+  res.body.trackCount: eq 9
+  res.body.status: eq DRAFT
+}
+
+docs {
+  Actualiza los datos y mantiene DRAFT aunque el cuerpo indique RELEASED.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 39 PATCH Estado de album inexistente 404
+  type: http
+  seq: 39
+}
+
+patch {
+  url: {{baseUrl}}/albums/{{missingId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "RELEASED"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  El álbum debe existir para cambiar su estado.
+}

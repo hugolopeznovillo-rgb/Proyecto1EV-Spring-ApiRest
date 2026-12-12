@@ -1,0 +1,30 @@
+meta {
+  name: 27 POST Titulo duplicado del artista 409
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{baseUrl}}/albums
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "artistId": {{demoArtistId}},
+    "title": " disco demo bruno ",
+    "releaseDate": "2022-10-14",
+    "trackCount": 7,
+    "type": "STUDIO",
+    "status": "DRAFT"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  El título no se puede repetir dentro del mismo artista.
+}

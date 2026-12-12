@@ -1,0 +1,29 @@
+meta {
+  name: 24 PUT Artista inexistente 404
+  type: http
+  seq: 24
+}
+
+put {
+  url: {{baseUrl}}/artists/{{missingId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Artista Demo Bruno",
+    "country": "España",
+    "debutYear": 2019,
+    "genre": "TRAP",
+    "active": true
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Solo se pueden modificar artistas que ya existen.
+}

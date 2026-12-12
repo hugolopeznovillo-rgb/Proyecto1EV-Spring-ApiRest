@@ -1,0 +1,22 @@
+meta {
+  name: 17 GET Estadisticas sin albumes 200
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/artists/{{emptyArtistId}}/stats
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.totalAlbums: eq 0
+  res.body.totalTracks: eq 0
+  res.body.releasedAlbums: eq 0
+}
+
+docs {
+  Los totales para Vértice Lunar son cero.
+}

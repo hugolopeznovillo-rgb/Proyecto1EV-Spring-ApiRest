@@ -1,0 +1,19 @@
+meta {
+  name: 12 GET Tipo de album invalido 400
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/albums?type=UNKNOWN
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  El parámetro type debe ser un valor del enum AlbumType.
+}

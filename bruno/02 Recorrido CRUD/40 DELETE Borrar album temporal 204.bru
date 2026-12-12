@@ -1,0 +1,19 @@
+meta {
+  name: 40 DELETE Borrar album temporal 204
+  type: http
+  seq: 40
+}
+
+delete {
+  url: {{baseUrl}}/albums/{{demoAlbumId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Elimina el álbum de prueba.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: 38 PATCH Archivar album 200
+  type: http
+  seq: 38
+}
+
+patch {
+  url: {{baseUrl}}/albums/{{demoAlbumId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "ARCHIVED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq ARCHIVED
+}
+
+docs {
+  Cambia el estado de RELEASED a ARCHIVED.
+}

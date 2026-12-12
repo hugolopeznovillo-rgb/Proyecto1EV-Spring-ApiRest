@@ -1,0 +1,19 @@
+meta {
+  name: 13 GET Estado de album invalido 400
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/albums?status=UNKNOWN
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  El parámetro status debe ser un estado conocido.
+}
