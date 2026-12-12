@@ -3,7 +3,6 @@
 Punto de partida del proyecto DWES a partir de la API de biblioteca proporcionada.
 El proyecto utiliza el paquete `com.joyfe.music` y el nombre `music-api`.
 El catálogo estará centrado en artistas y álbumes de trap; `MusicGenre` incluye `TRAP`.
-Los recursos de biblioteca se mantienen temporalmente hasta su retirada en el paso 10.
 El avance y los siguientes commits están descritos en [PLAN_DESARROLLO.md](PLAN_DESARROLLO.md).
 
 El catálogo utiliza los modelos `Artist` y `Album` y los enumerados `MusicGenre`,
@@ -90,17 +89,16 @@ src/main/java/com/joyfe/music/
 ├── dto/          # Peticiones y respuestas
 ├── exception/    # Excepciones de dominio
 ├── mapper/       # Conversión entre modelos y DTO
-├── model/        # Modelo de biblioteca y enumerados
+├── model/        # Artistas, álbumes y enumerados
 ├── repository/   # Interfaces e implementaciones en memoria
 └── service/      # Lógica de negocio
 src/main/resources/  # Configuración general y perfiles dev/test
 src/test/java/       # Prueba de carga del contexto Spring
-requests/            # Peticiones de ejemplo de la base
 .mvn/wrapper/        # Configuración del Maven Wrapper
 ```
 
-Los datos se almacenan en memoria. Hasta el paso 10, el catálogo musical arranca
-vacío y se puede poblar creando artistas y álbumes con sus endpoints.
+Los datos se almacenan en memoria. Al arrancar se cargan cinco artistas
+y ocho álbumes ficticios. Vértice Lunar empieza sin álbumes.
 `target/`, los logs y los archivos `salida-*.txt` quedan fuera de Git.
 
 El README definitivo y la colección Bruno corresponden a pasos posteriores del

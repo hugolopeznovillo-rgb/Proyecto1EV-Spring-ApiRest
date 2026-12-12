@@ -278,7 +278,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Verificado con Java 25: 41 pruebas sin fallos y recorrido por HTTP de los
   endpoints de álbumes y estadísticas con la aplicación arrancada.
 
-### 10. Datos de ejemplo y retirada de la biblioteca
+### 10. Datos de ejemplo y retirada de la biblioteca — COMPLETADO
 
 `feat(data): seed music catalog and remove legacy library code`
 
@@ -289,6 +289,10 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Eliminar modelos, servicios, controladores, DTO, mappers, excepciones, configuración
   y peticiones exclusivos de la biblioteca; revisar los perfiles y el reloj usado.
 - Comprobar: arranque limpio, datos coherentes y ausencia de endpoints de biblioteca.
+- Los datos son ficticios y se cargan mediante los servicios para aplicar las
+  mismas validaciones que en HTTP. Vértice Lunar comienza sin álbumes.
+- `clean verify` con Java 25 completado. Las 41 pruebas pasan, incluida la carga
+  de cinco artistas y ocho álbumes con el perfil `test`.
 
 ### 11. Colección Bruno y comprobaciones
 
@@ -325,4 +329,4 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 10, datos de ejemplo del catálogo y retirada de la biblioteca.
+La próxima implementación será el paso 11, colección Bruno.
