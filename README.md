@@ -1,105 +1,131 @@
-# Music API — artistas y álbumes de trap
+# Music API — catálogo de trap
 
-Punto de partida del proyecto DWES a partir de la API de biblioteca proporcionada.
-El proyecto utiliza el paquete `com.joyfe.music` y el nombre `music-api`.
-El catálogo estará centrado en artistas y álbumes de trap; `MusicGenre` incluye `TRAP`.
-El avance y los siguientes commits están descritos en [PLAN_DESARROLLO.md](PLAN_DESARROLLO.md).
+Autor: Hugo López Novillo · 2.º DAW · DWES · Proyecto 1
 
-El catálogo utiliza los modelos `Artist` y `Album` y los enumerados `MusicGenre`,
-`AlbumType` y `AlbumStatus`.
+## Tema
 
-Los repositorios de artistas y álbumes ya almacenan datos en memoria con
-`ConcurrentHashMap` y generan IDs mediante `AtomicLong`. Incluyen búsquedas por
-nombre de artista, álbumes de un artista y título dentro de un artista.
+La API gestiona un catálogo de artistas de trap y sus álbumes. Un artista puede tener varios álbumes y cada álbum pertenece a un artista mediante `artistId`. Los datos viven en memoria y al reiniciar se recupera el catálogo inicial de cinco artistas y ocho álbumes ficticios.
 
-Las excepciones musicales heredan de `MusicException` y utilizan `@ResponseStatus`
-para representar datos inválidos (`400`), recursos inexistentes (`404`) y conflictos
-(`409`).
+## Cómo arrancarla
 
-Artistas y álbumes ya tienen DTO de petición y respuesta y su propio mapper.
-El servidor asigna el ID de cada recurso, y `AlbumResponse` incluye el nombre
-del artista junto a su identificador.
-
-## Endpoints de artistas
-
-| Método | Ruta | Respuestas |
-| --- | --- | --- |
-| GET | `/api/v1/artists` | `200`, lista de artistas |
-| GET | `/api/v1/artists/{id}` | `200`, `404` |
-| POST | `/api/v1/artists` | `201` con `Location`, `400`, `409` |
-| PUT | `/api/v1/artists/{id}` | `200`, `400`, `404`, `409` |
-| DELETE | `/api/v1/artists/{id}` | `204`, `404`, `409` |
-| GET | `/api/v1/artists/{id}/stats` | `200`, estadísticas, `404` |
-
-## Endpoints de álbumes
-
-| Método | Ruta | Respuestas |
-| --- | --- | --- |
-| GET | `/api/v1/albums` | `200`, filtros opcionales `type` y `status`, `400` si un filtro no es válido |
-| GET | `/api/v1/albums/{id}` | `200`, `404` |
-| GET | `/api/v1/artists/{id}/albums` | `200`, `404` si el artista no existe |
-| POST | `/api/v1/albums` | `201` con `Location`, `400`, `404`, `409` |
-| PUT | `/api/v1/albums/{id}` | `200`, `400`, `404`, `409` |
-| PATCH | `/api/v1/albums/{id}/status` | `200`, `400`, `404` |
-| DELETE | `/api/v1/albums/{id}` | `204`, `404` |
-
-Los filtros `type` y `status` funcionan por separado. Una consulta como
-`/api/v1/albums?type=STUDIO&status=RELEASED` devuelve los álbumes que cumplen ambos.
-
-El PUT conserva el estado actual aunque el cuerpo incluya otro estado válido.
-Para cambiarlo se usa PATCH con un cuerpo como `{"status":"RELEASED"}`.
-Las transiciones permitidas son `DRAFT → RELEASED → ARCHIVED` y se puede
-repetir el estado actual. La fecha de lanzamiento de un álbum publicado debe
-ser igual o anterior a la fecha actual.
-
-Las estadísticas incluyen el total de álbumes, canciones, álbumes con estado
-`RELEASED` y recuentos por tipo. Un artista sin álbumes tiene totales a cero y
-`albumsByType` vacío.
-
-## Requisitos y arranque
-
-- JDK 25 o superior (el proyecto compila para Java 25).
-- Maven Wrapper incluido; no es necesario instalar Maven.
-- Acceso a Internet en la primera ejecución para descargar Maven y las dependencias.
-
-Desde PowerShell, en la raíz del proyecto:
+Hace falta **JDK 25** y conexión a Internet la primera vez que se ejecuta Maven Wrapper. Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
-.\mvnw.cmd test
+java -version
 .\mvnw.cmd spring-boot:run
 ```
 
-En Linux o macOS: `./mvnw test` y `./mvnw spring-boot:run`.
+Si tu terminal usa otra versión de Java, configura `JAVA_HOME` con la ruta del JDK 25 antes de ejecutar Maven Wrapper.
 
-La aplicación utiliza Spring Boot 4.1.2 y arranca con el perfil `dev` en
-`http://localhost:8080`. Para detenerla, pulsa `Ctrl+C`.
+En Linux o macOS, usa `./mvnw spring-boot:run`. La API queda disponible en `http://localhost:8080/api/v1`. Para detenerla, pulsa `Ctrl+C`.
 
-Comprobación de arranque desde otra terminal:
+## Pruebas con Bruno
+
+1. Arranca la API. En Bruno, elige **Open Collection** y selecciona la carpeta [`bruno/`](bruno/).
+2. Selecciona el entorno **Local**, que apunta a `http://localhost:8080/api/v1`.
+3. En el menú de la colección, elige **Run Collection**. La colección incluye **43 peticiones** numeradas y cada nombre indica el código HTTP esperado.
+
+| Carpeta | Qué puedes probar |
+| --- | --- |
+| **01 Consultas del catálogo** | Listados, detalle, filtros, estadísticas y consultas a IDs inexistentes. Puedes lanzar sus peticiones sueltas. |
+| **02 Recorrido CRUD** | Crea y modifica un artista y su álbum, comprueba los conflictos, publica y archiva el álbum y borra los dos registros temporales. Empieza por **19 POST Crear artista 201**. |
+
+Los códigos `400`, `404` y `409` que aparecen en los nombres son resultados esperados. Los dos POST del recorrido guardan automáticamente los ID devueltos en `demoArtistId` y `demoAlbumId`. Si interrumpes el recorrido, reinicia la API para recuperar los datos de inicio antes de repetirlo.
+
+Desde terminal, con Bruno CLI disponible y la API arrancada:
 
 ```powershell
-Invoke-RestMethod http://localhost:8080/api/v1/artists
+cd bruno
+bru run --env Local --bail
 ```
 
-## Estructura existente
+### Datos de ejemplo
+
+| ID | Artista | País | Álbumes |
+| --- | --- | --- | ---: |
+| 1 | Bruma 808 | España | 3 |
+| 2 | Lía Volt | México | 2 |
+| 3 | Sombra Sur | Argentina | 2 |
+| 4 | Nexo Gris | Chile | 1 |
+| 5 | Vértice Lunar | Puerto Rico | 0 |
+
+## Endpoints
+
+Todas las rutas de la tabla parten de `/api/v1`.
+
+| Método | Ruta | Qué hace | Respuestas |
+| --- | --- | --- | --- |
+| GET | `/artists` | Lista artistas. | `200` |
+| GET | `/artists/{id}` | Consulta un artista. | `200`, `404` |
+| POST | `/artists` | Crea un artista. | `201` con `Location`, `400`, `409` |
+| PUT | `/artists/{id}` | Sustituye los datos de un artista. | `200`, `400`, `404`, `409` |
+| DELETE | `/artists/{id}` | Borra un artista sin álbumes. | `204`, `404`, `409` |
+| GET | `/artists/{id}/albums` | Lista los álbumes del artista. | `200`, `404` |
+| GET | `/albums` | Lista álbumes con filtros opcionales `type` y `status`. | `200`, `400` |
+| GET | `/albums/{id}` | Consulta un álbum e incluye `artistName`. | `200`, `404` |
+| POST | `/albums` | Crea un álbum para un artista existente. | `201` con `Location`, `400`, `404`, `409` |
+| DELETE | `/albums/{id}` | Borra un álbum. | `204`, `404` |
+| PATCH | `/albums/{id}/status` | Cambia únicamente el estado del álbum. | `200`, `400`, `404` |
+| GET | `/artists/{id}/stats` | Devuelve las estadísticas de un artista. | `200`, `404` |
+| PUT | `/albums/{id}` | Actualiza los datos y puede cambiar de artista. Conserva el estado. | `200`, `400`, `404`, `409` |
+
+### Ejemplo de alta de álbum
+
+`POST /api/v1/albums` con `Content-Type: application/json`
+
+```json
+{
+  "artistId": 1,
+  "title": "Bajo las luces",
+  "releaseDate": "2025-02-14",
+  "trackCount": 7,
+  "type": "STUDIO",
+  "status": "DRAFT"
+}
+```
+
+La respuesta `201 Created` incluye el ID generado, el nombre del artista y la cabecera `Location` con la URL del álbum.
+
+## Reglas de negocio
+
+- `400` si faltan campos obligatorios, hay texto en blanco, el debut está fuera del intervalo entre 1900 y el año actual o el número de canciones es menor que uno.
+- `400` si el lanzamiento precede al año de debut del artista, si un álbum publicado tiene fecha futura o si el cambio de estado es inválido.
+- `404` si falta el recurso solicitado o si el artista de un álbum no existe.
+- `409` si se repite el nombre de un artista, si se repite un título para el mismo artista o si se intenta borrar un artista con álbumes. Los nombres y títulos se comparan ignorando mayúsculas y espacios exteriores.
+- Los listados válidos sin coincidencias devuelven `200` con `[]`. Los borrados correctos devuelven `204` con el cuerpo vacío.
+
+## Ampliaciones hechas
+
+- `PATCH` acepta un cuerpo como `{"status":"RELEASED"}`. La secuencia es `DRAFT → RELEASED → ARCHIVED`. Se puede repetir el estado actual.
+- Las estadísticas usan Streams para calcular `totalAlbums`, `totalTracks`, `releasedAlbums` y `albumsByType`. Para un artista sin álbumes, los contadores son cero y `albumsByType` es `{}`.
+- `PUT /albums/{id}` conserva el estado actual. Si el cuerpo incluye otro estado válido, este se ignora.
+- Los filtros `type` y `status` funcionan solos o juntos. Por ejemplo, `/albums?type=STUDIO&status=RELEASED` exige que se cumplan los dos.
+
+## Decisiones
+
+- Los ID los generan los repositorios con `AtomicLong`. Los DTO definen el contrato JSON y los mappers convierten los datos. El servicio aplica las reglas antes de guardar.
+- Los repositorios usan `ConcurrentHashMap`. Las operaciones que comprueban duplicados o relaciones comparten un bloqueo en los servicios para que una comprobación y su escritura se ejecuten juntas.
+- El reloj de producción usa la zona `Europe/Madrid`. El perfil `test` usa un reloj fijo para que las comprobaciones sean reproducibles.
+
+## Estructura
 
 ```text
-src/main/java/com/joyfe/music/
-├── config/       # Configuración y propiedades
-├── controller/   # Endpoints HTTP
-├── dto/          # Peticiones y respuestas
-├── exception/    # Excepciones de dominio
-├── mapper/       # Conversión entre modelos y DTO
-├── model/        # Artistas, álbumes y enumerados
-├── repository/   # Interfaces e implementaciones en memoria
-└── service/      # Lógica de negocio
-src/main/resources/  # Configuración general y perfiles dev/test
-src/test/java/       # Prueba de carga del contexto Spring
-.mvn/wrapper/        # Configuración del Maven Wrapper
+bruno/
+├── 01 Consultas del catalogo/
+├── 02 Recorrido CRUD/
+└── environments/             # Entorno Local
+src/
+├── main/java/com/joyfe/music/
+│   ├── config/                # Reloj y datos de ejemplo
+│   ├── controller/            # Rutas y respuestas HTTP
+│   ├── dto/                   # Contratos JSON
+│   ├── exception/             # Errores de dominio
+│   ├── mapper/                # Conversión de DTO y modelos
+│   ├── model/                 # Records del catálogo y enums
+│   ├── repository/            # Interfaces y almacenamiento en memoria
+│   └── service/               # Reglas y coordinación
+├── main/resources/            # Configuración de Spring Boot
+└── test/java/                 # Pruebas del catálogo y de las rutas
 ```
 
-Los datos se almacenan en memoria. Al arrancar se cargan cinco artistas
-y ocho álbumes ficticios. Vértice Lunar empieza sin álbumes.
-`target/`, los logs y los archivos `salida-*.txt` quedan fuera de Git.
-
-El README definitivo y la colección Bruno corresponden a pasos posteriores del
-plan de desarrollo.
+El [plan de desarrollo](PLAN_DESARROLLO.md) recoge los pasos y el historial de implementación. Para ejecutar la compilación y las pruebas en PowerShell, usa `.\mvnw.cmd clean verify`.

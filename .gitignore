@@ -34,3 +34,4 @@ build/
 logs/
 /.codex-tmp/
 /salida-*.txt
+/P1_*.zip

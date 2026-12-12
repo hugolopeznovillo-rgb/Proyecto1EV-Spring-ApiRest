@@ -19,9 +19,8 @@ El primer commit ya está realizado y subido a `main`:
 
 `cd64d85` — `chore: initialize base project from solution 06.06`
 
-Actualmente tenemos la API de biblioteca como base. La transformaremos por pasos,
-conservando una aplicación que compile y arranque al finalizar cada commit.
-Este archivo documenta el trabajo pendiente; no significa que esté implementado.
+La API de biblioteca sirvió como base. Cada paso recoge los cambios y las
+comprobaciones efectuadas durante su transformación en el catálogo de trap.
 
 ## Tecnología y organización
 
@@ -311,18 +310,20 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
   ejecutó dos veces seguidas las 43 peticiones y sus 77 aserciones. Después
   quedaron los cinco artistas y ocho álbumes iniciales.
 
-### 12. Documentación y revisión de entrega
+### 12. Documentación y revisión de entrega — COMPLETADO
 
 `docs: document music API and verify final delivery`
 
 - Completar el README con tema, requisitos, arranque, estructura, endpoints, ejemplos,
-  reglas, ampliaciones y decisiones. Ajustarlo a la plantilla oficial cuando se disponga.
+  reglas, ampliaciones y decisiones. El README sigue la plantilla del enunciado.
 - Revisar este plan y marcar los pasos efectivamente terminados.
 - Ejecutar `mvnw.cmd clean verify`, arrancar la API y comprobar la colección Bruno.
 - Ejecutar `mvnw.cmd clean` después de las comprobaciones para preparar el ZIP.
 - Verificar que la entrega contiene código, wrapper, documentación, Bruno e historial
   `.git/`, excluyendo cachés, logs, `target/` y archivos del IDE.
 - Probar el proyecto descomprimido en otra carpeta antes de entregar.
+- La entrega se prepara con el nombre `P1_LopezNovilloHugo.zip`. La colección
+  cubre los 13 endpoints y tiene un entorno Local para ejecutar la demostración.
 
 ## Forma de trabajar en cada paso
 
@@ -330,6 +331,3 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 2. Implementar ese paso manteniendo las capas y convenciones acordadas.
 3. Compilar, ejecutar las comprobaciones correspondientes y revisar el diff.
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
-5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
-
-La próxima implementación será el paso 12, documentación y revisión de entrega.
