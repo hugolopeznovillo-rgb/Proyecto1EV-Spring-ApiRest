@@ -233,7 +233,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Verificado con Java 25: las 10 pruebas existentes pasan. Una comprobación
   directa con Jackson confirma la conversión de campos y el JSON de las respuestas.
 
-### 7. CRUD de artistas
+### 7. CRUD de artistas — COMPLETADO
 
 `feat(artist): implement artist service and CRUD endpoints`
 
@@ -243,6 +243,11 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 - Crear con `201 + Location` y borrar con `204` sin cuerpo.
 - Comprobar: casos correctos y errores `400`, `404` y `409`, incluyendo PUT del
   mismo artista y PUT con el nombre de otro artista.
+- El servicio usa el reloj del perfil para validar el año de debut y coordina las
+  escrituras con el monitor del repositorio de artistas. Las escrituras de álbumes
+  del paso 8 deben usar el mismo monitor al comprobar su relación con el artista.
+- Verificado con Java 25: 21 pruebas sin fallos y recorrido de los cinco endpoints
+  por HTTP con la aplicación arrancada.
 
 ### 8. Álbumes y filtro por tipo
 
@@ -312,4 +317,4 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 4. Crear el commit con su mensaje y actualizar el avance de este documento.
 5. Subirlo al repositorio `hugolopeznovillo-rgb/Proyecto1EV-Spring-ApiRest`.
 
-La próxima implementación será el paso 7, CRUD de artistas.
+La próxima implementación será el paso 8, álbumes y filtro opcional por tipo.

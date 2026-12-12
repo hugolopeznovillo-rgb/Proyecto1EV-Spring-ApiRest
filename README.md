@@ -6,8 +6,8 @@ El catálogo estará centrado en artistas y álbumes de trap; `MusicGenre` inclu
 Los recursos de biblioteca se mantienen temporalmente hasta su retirada en el paso 10.
 El avance y los siguientes commits están descritos en [PLAN_DESARROLLO.md](PLAN_DESARROLLO.md).
 
-Ya están definidos los modelos `Artist` y `Album` y los enumerados `MusicGenre`,
-`AlbumType` y `AlbumStatus`. Los endpoints musicales se añadirán en los pasos 7–9.
+El catálogo utiliza los modelos `Artist` y `Album` y los enumerados `MusicGenre`,
+`AlbumType` y `AlbumStatus`.
 
 Los repositorios de artistas y álbumes ya almacenan datos en memoria con
 `ConcurrentHashMap` y generan IDs mediante `AtomicLong`. Incluyen búsquedas por
@@ -15,11 +15,21 @@ nombre de artista, álbumes de un artista y título dentro de un artista.
 
 Las excepciones musicales heredan de `MusicException` y utilizan `@ResponseStatus`
 para representar datos inválidos (`400`), recursos inexistentes (`404`) y conflictos
-(`409`). Se conectarán con las validaciones de los servicios en los pasos 7–9.
+(`409`).
 
 Artistas y álbumes ya tienen DTO de petición y respuesta y su propio mapper.
 El servidor asigna el ID de cada recurso, y `AlbumResponse` incluye el nombre
 del artista junto a su identificador.
+
+## Endpoints de artistas
+
+| Método | Ruta | Respuestas |
+| --- | --- | --- |
+| GET | `/api/v1/artists` | `200`, lista de artistas |
+| GET | `/api/v1/artists/{id}` | `200`, `404` |
+| POST | `/api/v1/artists` | `201` con `Location`, `400`, `409` |
+| PUT | `/api/v1/artists/{id}` | `200`, `400`, `404`, `409` |
+| DELETE | `/api/v1/artists/{id}` | `204`, `404`, `409` |
 
 ## Requisitos y arranque
 
@@ -42,7 +52,7 @@ La aplicación utiliza Spring Boot 4.1.2 y arranca con el perfil `dev` en
 Comprobación de arranque desde otra terminal:
 
 ```powershell
-Invoke-RestMethod http://localhost:8080/api/v1/library
+Invoke-RestMethod http://localhost:8080/api/v1/artists
 ```
 
 ## Estructura existente
