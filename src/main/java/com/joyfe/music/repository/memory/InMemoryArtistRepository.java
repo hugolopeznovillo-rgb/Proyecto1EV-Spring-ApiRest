@@ -1,6 +1,7 @@
-package com.joyfe.music.repository;
+package com.joyfe.music.repository.memory;
 
 import com.joyfe.music.model.Artist;
+import com.joyfe.music.repository.ArtistRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Comparator;

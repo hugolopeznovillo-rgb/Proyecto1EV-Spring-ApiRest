@@ -1,7 +1,7 @@
-package com.joyfe.music.config;
+package com.joyfe.music.data;
 
-import com.joyfe.music.dto.AlbumRequest;
-import com.joyfe.music.dto.ArtistRequest;
+import com.joyfe.music.dto.request.AlbumRequest;
+import com.joyfe.music.dto.request.ArtistRequest;
 import com.joyfe.music.model.AlbumStatus;
 import com.joyfe.music.model.AlbumType;
 import com.joyfe.music.model.MusicGenre;

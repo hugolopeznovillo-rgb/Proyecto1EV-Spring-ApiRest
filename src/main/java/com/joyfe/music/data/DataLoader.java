@@ -1,4 +1,4 @@
-package com.joyfe.music.config;
+package com.joyfe.music.data;
 
 import com.joyfe.music.service.AlbumService;
 import com.joyfe.music.service.ArtistService;

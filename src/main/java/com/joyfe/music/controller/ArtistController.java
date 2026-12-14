@@ -1,8 +1,8 @@
 package com.joyfe.music.controller;
 
-import com.joyfe.music.dto.ArtistRequest;
-import com.joyfe.music.dto.ArtistResponse;
-import com.joyfe.music.dto.ArtistStatsResponse;
+import com.joyfe.music.dto.request.ArtistRequest;
+import com.joyfe.music.dto.response.ArtistResponse;
+import com.joyfe.music.dto.response.ArtistStatsResponse;
 import com.joyfe.music.service.ArtistService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

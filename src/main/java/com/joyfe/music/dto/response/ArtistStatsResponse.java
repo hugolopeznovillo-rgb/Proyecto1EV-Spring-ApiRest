@@ -1,4 +1,4 @@
-package com.joyfe.music.dto;
+package com.joyfe.music.dto.response;
 
 import com.joyfe.music.model.AlbumType;
 

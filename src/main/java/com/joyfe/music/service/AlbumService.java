@@ -1,7 +1,7 @@
 package com.joyfe.music.service;
 
-import com.joyfe.music.dto.AlbumRequest;
-import com.joyfe.music.dto.AlbumResponse;
+import com.joyfe.music.dto.request.AlbumRequest;
+import com.joyfe.music.dto.response.AlbumResponse;
 import com.joyfe.music.exception.AlbumAlreadyExistsException;
 import com.joyfe.music.exception.AlbumNotFoundException;
 import com.joyfe.music.exception.ArtistNotFoundException;

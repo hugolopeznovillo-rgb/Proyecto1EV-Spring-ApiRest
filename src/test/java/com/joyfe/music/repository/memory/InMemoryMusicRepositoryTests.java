@@ -1,4 +1,4 @@
-package com.joyfe.music.repository;
+package com.joyfe.music.repository.memory;
 
 import com.joyfe.music.model.Album;
 import com.joyfe.music.model.AlbumStatus;

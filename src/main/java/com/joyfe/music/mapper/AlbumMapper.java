@@ -1,7 +1,7 @@
 package com.joyfe.music.mapper;
 
-import com.joyfe.music.dto.AlbumRequest;
-import com.joyfe.music.dto.AlbumResponse;
+import com.joyfe.music.dto.request.AlbumRequest;
+import com.joyfe.music.dto.response.AlbumResponse;
 import com.joyfe.music.model.Album;
 import com.joyfe.music.model.Artist;
 import org.springframework.stereotype.Component;

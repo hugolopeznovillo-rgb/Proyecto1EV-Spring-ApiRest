@@ -8,14 +8,20 @@ La API gestiona un catálogo de artistas de trap y reggaeton y sus álbumes. Un 
 
 ## Cómo arrancarla
 
-Hace falta **JDK 25** y conexión a Internet la primera vez que se ejecuta Maven Wrapper. Desde la raíz del proyecto, en PowerShell:
+Hace falta un **JDK 21 o superior** y conexión a Internet la primera vez que se ejecuta Maven Wrapper. Desde la raíz del proyecto, en PowerShell o CMD:
 
 ```powershell
-java -version
-.\mvnw.cmd spring-boot:run
+.\arrancar.cmd
 ```
 
-Si tu terminal usa otra versión de Java, configura `JAVA_HOME` con la ruta del JDK 25 antes de ejecutar Maven Wrapper.
+El script busca un JDK 21+ instalado (usa `JAVA_HOME` si ya apunta a uno válido) y lanza `mvnw.cmd spring-boot:run`, así que funciona aunque el `java` del PATH sea una versión antigua.
+
+Si prefieres lanzarlo a mano, apunta antes `JAVA_HOME` a tu JDK:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-21.0.12"
+.\mvnw.cmd spring-boot:run
+```
 
 En Linux o macOS, usa `./mvnw spring-boot:run`. Para comprobar que ha arrancado, abre [la API local](http://localhost:8080/api/v1). El navegador te llevará al listado de artistas. Para detenerla, pulsa `Ctrl+C`.
 
@@ -112,22 +118,32 @@ La respuesta `201 Created` incluye el ID generado, el nombre del artista y la ca
 ## Estructura
 
 ```text
-bruno/
+arrancar.cmd                   # Arranque en Windows con detección del JDK
+bruno/                         # Colección de pruebas (43 peticiones)
 ├── 01 Consultas del catalogo/
 ├── 02 Recorrido CRUD/
-└── environments/             # Entorno Local
+└── environments/              # Entorno Local
+docs/
+└── PLAN_DESARROLLO.md         # Plan e historial del desarrollo
 src/
 ├── main/java/com/joyfe/music/
-│   ├── config/                # Reloj y datos de ejemplo
+│   ├── MusicApiApplication.java
+│   ├── config/                # Configuración de Spring (reloj)
 │   ├── controller/            # Rutas y respuestas HTTP
-│   ├── dto/                   # Contratos JSON
-│   ├── exception/             # Errores de dominio
-│   ├── mapper/                # Conversión de DTO y modelos
+│   ├── data/                  # Carga del catálogo de ejemplo al arrancar
+│   ├── dto/
+│   │   ├── request/           # JSON que recibe la API
+│   │   └── response/          # JSON que devuelve la API
+│   ├── exception/             # Errores de dominio con su código HTTP
+│   ├── mapper/                # Conversión entre DTO y modelos
 │   ├── model/                 # Records del catálogo y enums
-│   ├── repository/            # Interfaces y almacenamiento en memoria
-│   └── service/               # Reglas y coordinación
-├── main/resources/            # Configuración de Spring Boot
-└── test/java/                 # Pruebas del catálogo y de las rutas
+│   ├── repository/            # Interfaces de acceso a datos
+│   │   └── memory/            # Implementación en memoria
+│   └── service/               # Reglas de negocio
+├── main/resources/            # application.yml y perfiles dev/test
+└── test/java/com/joyfe/music/ # Misma estructura de paquetes que main
 ```
 
-El [plan de desarrollo](PLAN_DESARROLLO.md) recoge los pasos y el historial de implementación. Para ejecutar la compilación y las pruebas en PowerShell, usa `.\mvnw.cmd clean verify`.
+Flujo de una petición: `Controller → Service → Repository`. El servicio usa los mappers para pasar de DTO a modelo y viceversa, y los controladores nunca acceden a los repositorios.
+
+El [plan de desarrollo](docs/PLAN_DESARROLLO.md) recoge los pasos y el historial de implementación. Para ejecutar la compilación y las pruebas en PowerShell, usa `.\mvnw.cmd clean verify`.

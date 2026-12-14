@@ -1,7 +1,7 @@
 package com.joyfe.music;
 
-import com.joyfe.music.dto.AlbumResponse;
-import com.joyfe.music.dto.ArtistResponse;
+import com.joyfe.music.dto.response.AlbumResponse;
+import com.joyfe.music.dto.response.ArtistResponse;
 import com.joyfe.music.model.AlbumStatus;
 import com.joyfe.music.model.AlbumType;
 import com.joyfe.music.model.MusicGenre;

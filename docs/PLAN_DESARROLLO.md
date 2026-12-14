@@ -24,7 +24,8 @@ comprobaciones efectuadas durante su transformación en el catálogo de trap.
 
 ## Tecnología y organización
 
-- Java 25, Spring Boot 4.1.2 y Maven Wrapper, manteniendo las versiones de la base.
+- Java 21 (LTS), Spring Boot 4.1.2 y Maven Wrapper. La base usaba Java 25; se bajó a
+  la LTS 21 para que el proyecto arranque con los JDK habituales.
 - Paquete final: `com.joyfe.music`.
 - `artifactId`, `name` y `spring.application.name`: `music-api`.
 - Prefijo de los endpoints: `/api/v1`.

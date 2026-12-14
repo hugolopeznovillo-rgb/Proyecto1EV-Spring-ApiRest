@@ -1,8 +1,8 @@
 package com.joyfe.music.controller;
 
-import com.joyfe.music.dto.AlbumRequest;
-import com.joyfe.music.dto.AlbumResponse;
-import com.joyfe.music.dto.AlbumStatusChange;
+import com.joyfe.music.dto.request.AlbumRequest;
+import com.joyfe.music.dto.response.AlbumResponse;
+import com.joyfe.music.dto.request.AlbumStatusChange;
 import com.joyfe.music.model.AlbumStatus;
 import com.joyfe.music.model.AlbumType;
 import com.joyfe.music.service.AlbumService;
