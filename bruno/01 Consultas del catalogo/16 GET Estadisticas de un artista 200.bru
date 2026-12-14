@@ -13,11 +13,11 @@ get {
 assert {
   res.status: eq 200
   res.body.totalAlbums: eq 3
-  res.body.totalTracks: eq 23
+  res.body.totalTracks: eq 42
   res.body.releasedAlbums: eq 2
   res.body.albumsByType.STUDIO: eq 2
 }
 
 docs {
-  Comprueba los totales y el recuento por tipo de Bruma 808.
+  Comprueba los totales y el recuento por tipo de Bad Bunny: 15 + 10 + 17 canciones.
 }

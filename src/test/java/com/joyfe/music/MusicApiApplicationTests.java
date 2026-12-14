@@ -23,7 +23,8 @@ class MusicApiApplicationTests {
         var sampleArtists = artists.findAll();
         var sampleAlbums = albums.findAll(null, null);
 
-        assertThat(sampleArtists).hasSize(5).allMatch(artist -> artist.genre() == MusicGenre.TRAP);
+        assertThat(sampleArtists).hasSize(5).allMatch(artist -> artist.genre() == MusicGenre.TRAP
+                || artist.genre() == MusicGenre.REGGAETON);
         assertThat(sampleAlbums).hasSize(8);
         assertThat(sampleAlbums).extracting(AlbumResponse::type).contains(AlbumType.values());
         assertThat(sampleAlbums).extracting(AlbumResponse::status).contains(AlbumStatus.values());

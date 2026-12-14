@@ -16,27 +16,29 @@ final class SampleData {
     }
 
     static void load(ArtistService artists, AlbumService albums) {
-        long bruma = artists.create(new ArtistRequest("Bruma 808", "España", 2016, MusicGenre.TRAP, true)).id();
-        long lia = artists.create(new ArtistRequest("Lía Volt", "México", 2017, MusicGenre.TRAP, true)).id();
-        long sombra = artists.create(new ArtistRequest("Sombra Sur", "Argentina", 2018, MusicGenre.TRAP, true)).id();
-        long nexo = artists.create(new ArtistRequest("Nexo Gris", "Chile", 2019, MusicGenre.TRAP, false)).id();
-        artists.create(new ArtistRequest("Vértice Lunar", "Puerto Rico", 2021, MusicGenre.TRAP, true));
+        // Artistas y discos reales de trap y reggaeton. Fechas y número de canciones de la edición estándar.
+        long badBunny = artists.create(new ArtistRequest("Bad Bunny", "Puerto Rico", 2016, MusicGenre.REGGAETON, true)).id();
+        long daddyYankee = artists.create(new ArtistRequest("Daddy Yankee", "Puerto Rico", 1995, MusicGenre.REGGAETON, false)).id();
+        long duki = artists.create(new ArtistRequest("Duki", "Argentina", 2016, MusicGenre.TRAP, true)).id();
+        long badGyal = artists.create(new ArtistRequest("Bad Gyal", "España", 2016, MusicGenre.REGGAETON, true)).id();
+        // Myke Towers empieza sin álbumes para poder probar el borrado y las estadísticas vacías.
+        artists.create(new ArtistRequest("Myke Towers", "Puerto Rico", 2016, MusicGenre.TRAP, true));
 
-        albums.create(new AlbumRequest(bruma, "Horizonte de Humo", LocalDate.of(2020, 3, 6),
-                10, AlbumType.STUDIO, AlbumStatus.RELEASED));
-        albums.create(new AlbumRequest(bruma, "Pasos de Neón", LocalDate.of(2022, 6, 10),
-                5, AlbumType.EP, AlbumStatus.RELEASED));
-        albums.create(new AlbumRequest(bruma, "Después del Ruido", LocalDate.of(2024, 10, 4),
-                8, AlbumType.STUDIO, AlbumStatus.DRAFT));
-        albums.create(new AlbumRequest(lia, "Bajo Voltaje", LocalDate.of(2021, 2, 12),
-                9, AlbumType.STUDIO, AlbumStatus.RELEASED));
-        albums.create(new AlbumRequest(lia, "Noche en Directo", LocalDate.of(2023, 8, 18),
-                7, AlbumType.LIVE, AlbumStatus.ARCHIVED));
-        albums.create(new AlbumRequest(sombra, "Ciudad Sin Sol", LocalDate.of(2020, 11, 20),
-                6, AlbumType.EP, AlbumStatus.RELEASED));
-        albums.create(new AlbumRequest(sombra, "Frecuencia Sur", LocalDate.of(2024, 7, 5),
-                12, AlbumType.COMPILATION, AlbumStatus.ARCHIVED));
-        albums.create(new AlbumRequest(nexo, "Luces de Salida", LocalDate.of(2023, 5, 19),
-                8, AlbumType.LIVE, AlbumStatus.RELEASED));
+        albums.create(new AlbumRequest(badBunny, "X 100PRE", LocalDate.of(2018, 12, 24),
+                15, AlbumType.STUDIO, AlbumStatus.RELEASED));
+        albums.create(new AlbumRequest(badBunny, "Las Que No Iban a Salir", LocalDate.of(2020, 5, 10),
+                10, AlbumType.COMPILATION, AlbumStatus.RELEASED));
+        albums.create(new AlbumRequest(badBunny, "Debí Tirar Más Fotos", LocalDate.of(2025, 1, 5),
+                17, AlbumType.STUDIO, AlbumStatus.DRAFT));
+        albums.create(new AlbumRequest(daddyYankee, "Barrio Fino", LocalDate.of(2004, 7, 13),
+                21, AlbumType.STUDIO, AlbumStatus.RELEASED));
+        albums.create(new AlbumRequest(daddyYankee, "Barrio Fino en Directo", LocalDate.of(2005, 12, 13),
+                16, AlbumType.LIVE, AlbumStatus.ARCHIVED));
+        albums.create(new AlbumRequest(duki, "Temporada de Reggaetón", LocalDate.of(2021, 11, 25),
+                7, AlbumType.EP, AlbumStatus.RELEASED));
+        albums.create(new AlbumRequest(duki, "Temporada de Reggaetón 2", LocalDate.of(2022, 6, 23),
+                8, AlbumType.EP, AlbumStatus.ARCHIVED));
+        albums.create(new AlbumRequest(badGyal, "Warm Up", LocalDate.of(2021, 3, 19),
+                8, AlbumType.EP, AlbumStatus.RELEASED));
     }
 }

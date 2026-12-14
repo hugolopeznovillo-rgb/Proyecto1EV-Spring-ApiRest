@@ -1,10 +1,10 @@
-# Music API — catálogo de trap
+# Music API — catálogo de trap y reggaeton
 
 Autor: Hugo López Novillo · 2.º DAW · DWES · Proyecto 1
 
 ## Tema
 
-La API gestiona un catálogo de artistas de trap y sus álbumes. Un artista puede tener varios álbumes y cada álbum pertenece a un artista mediante `artistId`. Los datos viven en memoria y al reiniciar se recupera el catálogo inicial de cinco artistas y ocho álbumes ficticios.
+La API gestiona un catálogo de artistas de trap y reggaeton y sus álbumes. Un artista puede tener varios álbumes y cada álbum pertenece a un artista mediante `artistId`. Los datos viven en memoria y al reiniciar se recupera el catálogo inicial de cinco artistas y ocho álbumes reales.
 
 ## Cómo arrancarla
 
@@ -43,11 +43,13 @@ bru run --bail
 
 | ID | Artista | País | Álbumes |
 | --- | --- | --- | ---: |
-| 1 | Bruma 808 | España | 3 |
-| 2 | Lía Volt | México | 2 |
-| 3 | Sombra Sur | Argentina | 2 |
-| 4 | Nexo Gris | Chile | 1 |
-| 5 | Vértice Lunar | Puerto Rico | 0 |
+| 1 | Bad Bunny | Puerto Rico | 3: X 100PRE, Las Que No Iban a Salir, Debí Tirar Más Fotos |
+| 2 | Daddy Yankee | Puerto Rico | 2: Barrio Fino, Barrio Fino en Directo |
+| 3 | Duki | Argentina | 2: Temporada de Reggaetón, Temporada de Reggaetón 2 |
+| 4 | Bad Gyal | España | 1: Warm Up |
+| 5 | Myke Towers | Puerto Rico | 0 |
+
+El recorrido CRUD de Bruno da de alta a Quevedo (España) con su nombre real, lo renombra y le crea su primer disco, *Donde Quiero Estar*. Al final borra los dos registros.
 
 ## Endpoints
 
@@ -76,11 +78,11 @@ Todas las rutas de la tabla parten de `/api/v1`.
 ```json
 {
   "artistId": 1,
-  "title": "Bajo las luces",
-  "releaseDate": "2025-02-14",
-  "trackCount": 7,
+  "title": "YHLQMDLG",
+  "releaseDate": "2020-02-29",
+  "trackCount": 20,
   "type": "STUDIO",
-  "status": "DRAFT"
+  "status": "RELEASED"
 }
 ```
 

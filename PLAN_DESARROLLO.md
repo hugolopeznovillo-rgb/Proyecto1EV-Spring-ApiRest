@@ -289,7 +289,7 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
   y peticiones exclusivos de la biblioteca; revisar los perfiles y el reloj usado.
 - Comprobar: arranque limpio, datos coherentes y ausencia de endpoints de biblioteca.
 - Los datos son ficticios y se cargan mediante los servicios para aplicar las
-  mismas validaciones que en HTTP. Vértice Lunar comienza sin álbumes.
+  mismas validaciones que en HTTP. Myke Towers comienza sin álbumes.
 - `clean verify` con Java 25 completado. Las 41 pruebas pasan, incluida la carga
   de cinco artistas y ocho álbumes con el perfil `test`.
 

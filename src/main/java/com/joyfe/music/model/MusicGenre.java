@@ -5,6 +5,7 @@ public enum MusicGenre {
     ROCK,
     HIP_HOP,
     TRAP,
+    REGGAETON,
     JAZZ,
     ELECTRONIC,
     OTHER

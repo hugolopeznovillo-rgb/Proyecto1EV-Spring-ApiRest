@@ -13,9 +13,9 @@ post {
 body:json {
   {
     "artistId": {{demoArtistId}},
-    "title": "Disco Demo Bruno",
-    "releaseDate": "2022-10-14",
-    "trackCount": 7,
+    "title": "Donde Quiero Estar",
+    "releaseDate": "2023-01-20",
+    "trackCount": 15,
     "type": "STUDIO",
     "status": "DRAFT"
   }
@@ -29,11 +29,11 @@ script:post-response {
 
 assert {
   res.status: eq 201
-  res.body.artistName: eq Artista Demo Actualizado
+  res.body.artistName: eq Quevedo
   res.body.status: eq DRAFT
   res.headers.location: eq {{baseUrl}}/albums/{{demoAlbumId}}
 }
 
 docs {
-  Crea un borrador para el artista temporal y guarda el ID del álbum.
+  Crea como borrador Donde Quiero Estar, el primer disco de Quevedo, y guarda el ID del álbum. Se da de alta con 15 canciones a propósito para corregirlo en la petición 31.
 }

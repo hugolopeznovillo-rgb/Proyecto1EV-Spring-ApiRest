@@ -13,9 +13,9 @@ put {
 body:json {
   {
     "artistId": {{demoArtistId}},
-    "title": "Disco Demo Actualizado",
-    "releaseDate": "2022-10-14",
-    "trackCount": 9,
+    "title": "DONDE QUIERO ESTAR",
+    "releaseDate": "2023-01-20",
+    "trackCount": 16,
     "type": "STUDIO",
     "status": "RELEASED"
   }
@@ -23,11 +23,11 @@ body:json {
 
 assert {
   res.status: eq 200
-  res.body.title: eq Disco Demo Actualizado
-  res.body.trackCount: eq 9
+  res.body.title: eq DONDE QUIERO ESTAR
+  res.body.trackCount: eq 16
   res.body.status: eq DRAFT
 }
 
 docs {
-  Actualiza los datos y mantiene DRAFT aunque el cuerpo indique RELEASED.
+  Corrige el título a como aparece en la portada y el número real de canciones (16). Mantiene DRAFT aunque el cuerpo indique RELEASED.
 }

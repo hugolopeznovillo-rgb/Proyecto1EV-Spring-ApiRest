@@ -12,20 +12,20 @@ put {
 
 body:json {
   {
-    "name": "Artista Demo Actualizado",
+    "name": "Quevedo",
     "country": "España",
-    "debutYear": 2019,
-    "genre": "TRAP",
-    "active": false
+    "debutYear": 2020,
+    "genre": "REGGAETON",
+    "active": true
   }
 }
 
 assert {
   res.status: eq 200
-  res.body.name: eq Artista Demo Actualizado
-  res.body.active: eq false
+  res.body.name: eq Quevedo
+  res.body.genre: eq REGGAETON
 }
 
 docs {
-  Sustituye los datos y conserva el ID. Se usará el nuevo nombre al mostrar el álbum.
+  Cambia el nombre real por el artístico, Quevedo, y conserva el ID. Se usará el nuevo nombre al mostrar el álbum.
 }
