@@ -1,4 +1,5 @@
 vars:pre-request {
+  baseUrl: http://localhost:8080/api/v1
   sampleArtistId: 1
   emptyArtistId: 5
   sampleAlbumId: 1
@@ -6,6 +7,6 @@ vars:pre-request {
 }
 
 docs {
-  Selecciona el entorno Local y ejecuta la colección en orden.
+  La colección apunta a la API local por defecto. Ejecuta las peticiones en orden para probar el recorrido completo.
   Las consultas usan el catálogo inicial. El recorrido CRUD guarda los IDs que devuelve la API y elimina sus registros de prueba al terminar.
 }

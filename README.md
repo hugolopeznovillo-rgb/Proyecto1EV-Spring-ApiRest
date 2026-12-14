@@ -17,12 +17,12 @@ java -version
 
 Si tu terminal usa otra versión de Java, configura `JAVA_HOME` con la ruta del JDK 25 antes de ejecutar Maven Wrapper.
 
-En Linux o macOS, usa `./mvnw spring-boot:run`. La API queda disponible en `http://localhost:8080/api/v1`. Para detenerla, pulsa `Ctrl+C`.
+En Linux o macOS, usa `./mvnw spring-boot:run`. Para comprobar que ha arrancado, abre [la API local](http://localhost:8080/api/v1). El navegador te llevará al listado de artistas. Para detenerla, pulsa `Ctrl+C`.
 
 ## Pruebas con Bruno
 
 1. Arranca la API. En Bruno, elige **Open Collection** y selecciona la carpeta [`bruno/`](bruno/).
-2. Selecciona el entorno **Local**, que apunta a `http://localhost:8080/api/v1`.
+2. Abre **01 GET Listar artistas 200** y pulsa **Send**. La colección define `baseUrl` como `http://localhost:8080/api/v1` y funciona también sin seleccionar el entorno **Local**.
 3. En el menú de la colección, elige **Run Collection**. La colección incluye **43 peticiones** numeradas y cada nombre indica el código HTTP esperado.
 
 | Carpeta | Qué puedes probar |
@@ -36,7 +36,7 @@ Desde terminal, con Bruno CLI disponible y la API arrancada:
 
 ```powershell
 cd bruno
-bru run --env Local --bail
+bru run --bail
 ```
 
 ### Datos de ejemplo
