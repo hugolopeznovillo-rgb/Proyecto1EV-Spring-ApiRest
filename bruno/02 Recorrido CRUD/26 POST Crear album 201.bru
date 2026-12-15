@@ -29,11 +29,11 @@ script:post-response {
 
 assert {
   res.status: eq 201
-  res.body.artistName: eq Quevedo
+  res.body.artistId: eq {{demoArtistId}}
   res.body.status: eq DRAFT
   res.headers.location: eq {{baseUrl}}/albums/{{demoAlbumId}}
 }
 
 docs {
-  Crea como borrador Donde Quiero Estar, el primer disco de Quevedo, y guarda el ID del álbum. Se da de alta con 15 canciones a propósito para corregirlo en la petición 31.
+  Crea como borrador el álbum Donde Quiero Estar y guarda el ID del álbum. Usa demoArtistId si se ejecutó el POST 19; si no existe, usa el artista vacío Myke Towers (ID 5). Se da de alta con 15 canciones a propósito para corregirlo en la petición 31.
 }
