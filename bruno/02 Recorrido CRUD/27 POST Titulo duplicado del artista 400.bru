@@ -1,5 +1,5 @@
 meta {
-  name: 27 POST Titulo duplicado del artista 409
+  name: 27 POST Titulo duplicado del artista 400
   type: http
   seq: 27
 }
@@ -22,7 +22,7 @@ body:json {
 }
 
 assert {
-  res.status: eq 409
+  res.status: eq 400
 }
 
 docs {

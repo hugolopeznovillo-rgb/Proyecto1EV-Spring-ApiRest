@@ -71,11 +71,11 @@ Todas las rutas de la tabla parten de `/api/v1`.
 | GET | `/artists/{id}/albums` | Lista los álbumes del artista. | `200`, `404` |
 | GET | `/albums` | Lista álbumes con filtros opcionales `type` y `status`. | `200`, `400` |
 | GET | `/albums/{id}` | Consulta un álbum e incluye `artistName`. | `200`, `404` |
-| POST | `/albums` | Crea un álbum para un artista existente. | `201` con `Location`, `400`, `404`, `409` |
+| POST | `/albums` | Crea un álbum para un artista existente. | `201` con `Location`, `400`, `404` |
 | DELETE | `/albums/{id}` | Borra un álbum. | `204`, `404` |
 | PATCH | `/albums/{id}/status` | Cambia únicamente el estado del álbum. | `200`, `400`, `404` |
 | GET | `/artists/{id}/stats` | Devuelve las estadísticas de un artista. | `200`, `404` |
-| PUT | `/albums/{id}` | Actualiza los datos y puede cambiar de artista. Conserva el estado. | `200`, `400`, `404`, `409` |
+| PUT | `/albums/{id}` | Actualiza los datos y puede cambiar de artista. Conserva el estado. | `200`, `400`, `404` |
 
 ### Ejemplo de alta de álbum
 
@@ -99,7 +99,7 @@ La respuesta `201 Created` incluye el ID generado, el nombre del artista y la ca
 - `400` si faltan campos obligatorios, hay texto en blanco, el debut está fuera del intervalo entre 1900 y el año actual o el número de canciones es menor que uno.
 - `400` si el lanzamiento precede al año de debut del artista, si un álbum publicado tiene fecha futura o si el cambio de estado es inválido.
 - `404` si falta el recurso solicitado o si el artista de un álbum no existe.
-- `409` si se repite el nombre de un artista o un título para el mismo artista. `400` si se intenta borrar un artista con álbumes. Los nombres y títulos se comparan ignorando mayúsculas y espacios exteriores.
+- `409` si se repite el nombre de un artista. `400` si se repite un título para el mismo artista o se intenta borrar un artista con álbumes. Los nombres y títulos se comparan ignorando mayúsculas y espacios exteriores.
 - Los listados válidos sin coincidencias devuelven `200` con `[]`. Los borrados correctos devuelven `204` con el cuerpo vacío.
 
 ## Ampliaciones hechas

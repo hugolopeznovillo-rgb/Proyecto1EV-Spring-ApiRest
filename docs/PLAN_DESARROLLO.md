@@ -98,12 +98,12 @@ El PATCH recibirá únicamente `AlbumStatusChange(status)`.
    se responderá `409 Conflict`.
 3. El año de debut deberá estar entre 1900 y el año actual. Los campos obligatorios
    nulos y los valores fuera de rango producirán `400 Bad Request`.
-4. No se podrá borrar un artista que tenga álbumes: `409 Conflict`.
+4. No se podrá borrar un artista que tenga álbumes: `400 Bad Request`.
 5. Crear o actualizar un álbum exigirá que exista su artista: `404 Not Found`.
 6. El número de canciones deberá ser positivo y la fecha de lanzamiento no podrá
    ser anterior al año de debut del artista: `400 Bad Request`.
 7. El título de un álbum será único dentro de un mismo artista, ignorando
-   mayúsculas y minúsculas: `409 Conflict`. Podrá repetirse en artistas diferentes.
+   mayúsculas y minúsculas: `400 Bad Request`. Podrá repetirse en artistas diferentes.
 8. En un PUT se excluirá el propio recurso al comprobar duplicados. Si se cambia
    el debut de un artista, se comprobará que siga siendo compatible con sus álbumes.
 9. Transiciones de estado permitidas: `DRAFT → RELEASED → ARCHIVED`.
@@ -128,15 +128,15 @@ Todas las rutas de la tabla parten de `/api/v1`.
 | GET | `/artists/{id}` | `200`, artista | `404` |
 | POST | `/artists` | `201` y cabecera `Location` | `400`, `409` |
 | PUT | `/artists/{id}` | `200`, artista actualizado | `400`, `404`, `409` |
-| DELETE | `/artists/{id}` | `204`, sin cuerpo | `404`, `409` |
+| DELETE | `/artists/{id}` | `204`, sin cuerpo | `400`, `404` |
 | GET | `/artists/{id}/albums` | `200`, álbumes del artista | `404` |
 | GET | `/albums?type=STUDIO&status=RELEASED` | `200`, ambos filtros opcionales | `400` |
 | GET | `/albums/{id}` | `200`, álbum con nombre del artista | `404` |
-| POST | `/albums` | `201` y cabecera `Location` | `400`, `404`, `409` |
+| POST | `/albums` | `201` y cabecera `Location` | `400`, `404` |
 | DELETE | `/albums/{id}` | `204`, sin cuerpo | `404` |
 | PATCH | `/albums/{id}/status` | `200`, álbum actualizado | `400`, `404` |
 | GET | `/artists/{id}/stats` | `200`, estadísticas | `404` |
-| PUT | `/albums/{id}` | `200`, álbum actualizado | `400`, `404`, `409` |
+| PUT | `/albums/{id}` | `200`, álbum actualizado | `400`, `404` |
 
 Las estadísticas se calcularán con Streams: `artistId`, `artistName`, `totalAlbums`,
 `totalTracks`, `releasedAlbums` y `albumsByType`. Para un artista sin álbumes se
@@ -205,13 +205,14 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 `feat(exception): add music domain and HTTP status exceptions`
 
 - Crear `MusicException` como base de las excepciones del nuevo dominio.
-- Añadir excepciones para artista y álbum inexistentes (`404`), duplicados (`409`),
-  artista con álbumes (`400`) y reglas de negocio inválidas (`400`).
+- Añadir excepciones para artista y álbum inexistentes (`404`), nombre de artista
+  duplicado (`409`), título de álbum duplicado (`400`), artista con álbumes (`400`)
+  y reglas de negocio inválidas (`400`).
 - Utilizar mensajes claros y `@ResponseStatus` en las excepciones correspondientes.
 - Comprobar: compilación y correspondencia entre excepciones y códigos HTTP.
 - Base abstracta `MusicException`; `ArtistNotFoundException` y
-  `AlbumNotFoundException` para `404`; `ArtistAlreadyExistsException`,
-  `AlbumAlreadyExistsException` para `409`;
+  `AlbumNotFoundException` para `404`; `ArtistAlreadyExistsException` para `409`;
+  `AlbumAlreadyExistsException` para `400`;
   `ArtistHasAlbumsException` para `400`;
   `InvalidMusicDataException` para reglas inválidas (`400`).
 - Pruebas con MockMvc para verificar los seis casos mediante el mecanismo HTTP de

@@ -97,7 +97,7 @@ class AlbumControllerTests {
         create(REQUEST.replace("\"artistId\":1", "\"artistId\":99")).andExpect(status().isNotFound());
 
         create(REQUEST).andExpect(status().isCreated());
-        create(REQUEST.replace(" Disco ", "disco")).andExpect(status().isConflict());
+        create(REQUEST.replace(" Disco ", "disco")).andExpect(status().isBadRequest());
         create(REQUEST.replace("\"artistId\":1", "\"artistId\":2")).andExpect(status().isCreated());
     }
 
@@ -219,7 +219,7 @@ class AlbumControllerTests {
 
         replace(99, REQUEST).andExpect(status().isNotFound());
         replace(1, REQUEST.replace("\"artistId\":1", "\"artistId\":99")).andExpect(status().isNotFound());
-        replace(1, secondArtist.replace(" Disco ", "disco")).andExpect(status().isConflict());
+        replace(1, secondArtist.replace(" Disco ", "disco")).andExpect(status().isBadRequest());
         replace(1, REQUEST.replace("2020-05-01", "2026-01-02").replace("RELEASED", "DRAFT"))
                 .andExpect(status().isBadRequest());
         replace(1, REQUEST.replace("2020-05-01", "2014-12-31")).andExpect(status().isBadRequest());

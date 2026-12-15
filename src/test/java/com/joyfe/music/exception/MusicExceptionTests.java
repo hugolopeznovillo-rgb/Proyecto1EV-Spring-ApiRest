@@ -38,7 +38,7 @@ class MusicExceptionTests {
                         "No existe un álbum con id 34"),
                 Arguments.of(new ArtistAlreadyExistsException("Artista Trap"), 409,
                         "Ya existe un artista con el nombre Artista Trap"),
-                Arguments.of(new AlbumAlreadyExistsException(12, "Primer álbum"), 409,
+                Arguments.of(new AlbumAlreadyExistsException(12, "Primer álbum"), 400,
                         "El artista con id 12 ya tiene un álbum con el título Primer álbum"),
                 Arguments.of(new ArtistHasAlbumsException(12), 400,
                         "No se puede eliminar el artista con id 12 porque tiene álbumes"),
