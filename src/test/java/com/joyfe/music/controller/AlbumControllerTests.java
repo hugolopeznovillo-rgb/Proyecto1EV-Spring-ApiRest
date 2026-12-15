@@ -69,7 +69,7 @@ class AlbumControllerTests {
         mvc.perform(get(ARTISTS + "/1/albums")).andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].artistName").value("Artista Trap"));
         mvc.perform(get(ARTISTS + "/2/albums")).andExpect(status().isOk()).andExpect(content().json("[]"));
-        mvc.perform(delete(ARTISTS + "/1")).andExpect(status().isConflict());
+        mvc.perform(delete(ARTISTS + "/1")).andExpect(status().isBadRequest());
         mvc.perform(delete(ALBUMS + "/1")).andExpect(status().isNoContent()).andExpect(content().string(""));
         mvc.perform(get(ALBUMS + "/1")).andExpect(status().isNotFound());
         mvc.perform(delete(ARTISTS + "/1")).andExpect(status().isNoContent());
@@ -136,7 +136,7 @@ class AlbumControllerTests {
             start.countDown();
             int creation = createStatus.get();
             int deletion = deleteStatus.get();
-            assertTrue((creation == 201 && deletion == 409) || (creation == 404 && deletion == 204),
+            assertTrue((creation == 201 && deletion == 400) || (creation == 404 && deletion == 204),
                     () -> "Alta de álbum: " + creation + ", borrado de artista: " + deletion);
         }
     }

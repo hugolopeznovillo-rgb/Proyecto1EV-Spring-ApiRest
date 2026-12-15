@@ -99,7 +99,7 @@ La respuesta `201 Created` incluye el ID generado, el nombre del artista y la ca
 - `400` si faltan campos obligatorios, hay texto en blanco, el debut está fuera del intervalo entre 1900 y el año actual o el número de canciones es menor que uno.
 - `400` si el lanzamiento precede al año de debut del artista, si un álbum publicado tiene fecha futura o si el cambio de estado es inválido.
 - `404` si falta el recurso solicitado o si el artista de un álbum no existe.
-- `409` si se repite el nombre de un artista, si se repite un título para el mismo artista o si se intenta borrar un artista con álbumes. Los nombres y títulos se comparan ignorando mayúsculas y espacios exteriores.
+- `409` si se repite el nombre de un artista o un título para el mismo artista. `400` si se intenta borrar un artista con álbumes. Los nombres y títulos se comparan ignorando mayúsculas y espacios exteriores.
 - Los listados válidos sin coincidencias devuelven `200` con `[]`. Los borrados correctos devuelven `204` con el cuerpo vacío.
 
 ## Ampliaciones hechas

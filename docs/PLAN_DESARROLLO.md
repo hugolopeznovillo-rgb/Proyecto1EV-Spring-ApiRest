@@ -205,13 +205,14 @@ Cada commit reflejará trabajo real; no se crearán commits vacíos ni se altera
 `feat(exception): add music domain and HTTP status exceptions`
 
 - Crear `MusicException` como base de las excepciones del nuevo dominio.
-- Añadir excepciones para artista y álbum inexistentes (`404`), duplicados y artista
-  con álbumes (`409`), y reglas de negocio inválidas (`400`).
+- Añadir excepciones para artista y álbum inexistentes (`404`), duplicados (`409`),
+  artista con álbumes (`400`) y reglas de negocio inválidas (`400`).
 - Utilizar mensajes claros y `@ResponseStatus` en las excepciones correspondientes.
 - Comprobar: compilación y correspondencia entre excepciones y códigos HTTP.
 - Base abstracta `MusicException`; `ArtistNotFoundException` y
   `AlbumNotFoundException` para `404`; `ArtistAlreadyExistsException`,
-  `AlbumAlreadyExistsException` y `ArtistHasAlbumsException` para `409`;
+  `AlbumAlreadyExistsException` para `409`;
+  `ArtistHasAlbumsException` para `400`;
   `InvalidMusicDataException` para reglas inválidas (`400`).
 - Pruebas con MockMvc para verificar los seis casos mediante el mecanismo HTTP de
   Spring. Los endpoints y sus validaciones se implementarán en los pasos 7–9.

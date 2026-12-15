@@ -40,7 +40,7 @@ class MusicExceptionTests {
                         "Ya existe un artista con el nombre Artista Trap"),
                 Arguments.of(new AlbumAlreadyExistsException(12, "Primer álbum"), 409,
                         "El artista con id 12 ya tiene un álbum con el título Primer álbum"),
-                Arguments.of(new ArtistHasAlbumsException(12), 409,
+                Arguments.of(new ArtistHasAlbumsException(12), 400,
                         "No se puede eliminar el artista con id 12 porque tiene álbumes"),
                 Arguments.of(new InvalidMusicDataException("El número de canciones debe ser positivo"), 400,
                         "El número de canciones debe ser positivo")
